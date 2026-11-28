@@ -117,3 +117,47 @@ export class VUMeter {
     }
   }
 }
+
+/**
+ * Video-Synced Stem & Sample Switcher (.stemvideo)
+ * Associates each stem/sample button (data-stem, data-video, data-audio)
+ * with a looping video stage feed (skill clips, VFX, or light VJ loops).
+ */
+export class StemVideoSwitcher {
+  constructor(rootEl, onStemChange = null) {
+    this.root = rootEl;
+    this.videoEl = rootEl ? rootEl.querySelector("video") : null;
+    this.buttons = rootEl ? Array.from(rootEl.querySelectorAll("button[data-stem]")) : [];
+    this.onStemChange = onStemChange;
+    this.bind();
+  }
+
+  bind() {
+    this.buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stem = btn.dataset.stem || "";
+        const videoSrc = btn.dataset.video || "";
+        const audioSrc = btn.dataset.audio || "";
+
+        this.buttons.forEach((b) => {
+          b.dataset.state = b === btn ? "active" : "idle";
+        });
+
+        if (this.videoEl && videoSrc && this.videoEl.dataset.activeSrc !== videoSrc) {
+          this.videoEl.style.opacity = "0.25";
+          this.videoEl.src = videoSrc;
+          this.videoEl.dataset.activeSrc = videoSrc;
+          this.videoEl.load();
+          this.videoEl.play().catch(() => {});
+          requestAnimationFrame(() => {
+            this.videoEl.style.opacity = "1";
+          });
+        }
+
+        if (typeof this.onStemChange === "function") {
+          this.onStemChange({ stem, videoSrc, audioSrc, button: btn });
+        }
+      });
+    });
+  }
+}
