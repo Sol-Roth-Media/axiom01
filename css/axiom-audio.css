@@ -615,3 +615,135 @@
   display: flex;
   gap: var(--a-space-m, 1rem);
 }
+
+/* --------------------------------------------------------------------------
+   11. VIDEO-SYNCED STEM & SAMPLE SWITCHER (.stemvideo)
+   -------------------------------------------------------------------------- */
+.stemvideo {
+  display: grid;
+  gap: var(--a-space-m, 1rem);
+  background: var(--a-color-surface, #07090d);
+  border: 1px solid var(--a-color-outline, rgba(56, 189, 248, 0.25));
+  border-radius: var(--a-border-radius-base, 12px);
+  padding: var(--a-space-m, 1rem);
+}
+
+.stemvideo > figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--a-border-radius-base, 8px);
+  background: #04060a;
+}
+
+.stemvideo > figure > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.25s ease;
+}
+
+.stemvideo > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.stemvideo > nav > button[data-state="active"] {
+  border-color: var(--a-color-primary, #38bdf8);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   12. CINEMAGRAPH LIKENESS HERO (.hero.cinemagraph) & HOVER DISCOVER (figure.discover)
+   -------------------------------------------------------------------------- */
+.hero.cinemagraph {
+  position: relative;
+  overflow: hidden;
+  min-height: 75vh;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero.cinemagraph > video,
+.hero.cinemagraph > img.likeness {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.hero.cinemagraph > article {
+  position: relative;
+  z-index: 2;
+}
+
+figure.discover {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--a-border-radius-base, 8px);
+}
+
+figure.discover > img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+figure.discover > figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(7, 9, 13, 0.92) 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+figure.discover:hover > figcaption,
+figure.discover:focus-within > figcaption {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   13. POV DECK SEQUENCER (.deckview, .platter, .kinetic)
+   -------------------------------------------------------------------------- */
+.deckview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.platter {
+  width: clamp(180px, 26vw, 260px);
+  height: clamp(180px, 26vw, 260px);
+  border-radius: 50%;
+  border: 3px solid var(--a-color-primary, #38bdf8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.platter[data-spin="running"] {
+  animation: axiomPlatterSpin 1.8s linear infinite;
+}
+
+@keyframes axiomPlatterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.cinemagraph > video,
+  .platter[data-spin="running"] {
+    animation: none;
+    display: none;
+  }
+}
