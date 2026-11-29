@@ -47,10 +47,9 @@
 		<ul class="links">
 			<li><a href="overview-quickstart.html">Get Started</a></li>
 			<li><a href="components-overview.html">Docs</a></li>
-			<li><a href="axicons.html">Axicons</a></li>
+			<li><a href="axicons.html">Icons</a></li>
 			<li><a href="extensions.html" class="active" aria-current="page">Extensions</a></li>
-			<li><a href="case-study-live-performance.html">Case Study</a></li>
-			<li><a href="fonts.html">Fonts</a></li>
+			<li><a href="case-study-live-performance.html">Showcase</a></li>
 		</ul>
 		<div class="actions">
 			<button class="search toggle" aria-label="Open Search">
@@ -68,12 +67,32 @@
 </header>
 
 <main id="main-content" class="container">
-	<section>
+	<section class="hero">
 		<span class="badge primary">EXTENSION PACK</span>
 		<h1>@axiom01/audio Component Suite</h1>
-		<p style="font-size: 1.15rem; color: var(--a-color-on-surface-variant); max-width: 65ch;">
-			Battle-tested pro-audio and live performance components adhering to the Axiom01 ethos: minimal class density (Dc &le; 1), pure semantic HTML, and zero BEM.
+		<p style="font-size: 1.15rem; max-width: 65ch;">
+			Pro-audio, BPM-synced kinetic motion, and live stage components built with minimal class density (Dc &le; 1), pure semantic HTML, and GPU-composited animations.
 		</p>
+	</section>
+
+	<!-- Interactive BPM + Kinetic Text Live Sandbox -->
+	<section class="comp-section" id="sandbox">
+		<h2>Live BPM &amp; Kinetic Text Sandbox</h2>
+		<p>Drag the BPM slider or switch sync modes to preview <code>--a-bpm</code> GPU-composited beat sync paired with slow chromatic kinetic text (<code>[data-kinetic="chroma"]</code>).</p>
+		<div class="comp-preview" id="bpm-sandbox" style="--a-bpm: 140; text-align: center;">
+			<h3 id="kinetic-demo-text" data-kinetic="chroma" data-beat-sync="pulse" style="font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; margin: 0.5rem 0 1.25rem 0; letter-spacing: -0.03em;">Hit harder.</h3>
+			<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center;">
+				<label style="font-family: var(--a-font-family-mono); font-size: 0.85rem;">
+					Tempo: <strong id="bpm-readout">140</strong> BPM
+					<input id="bpm-slider" type="range" min="90" max="170" value="140" style="vertical-align: middle; margin-left: 0.5rem;">
+				</label>
+				<select id="beat-mode" aria-label="Beat Sync Mode" style="max-width: 180px;">
+					<option value="pulse" selected>Sync: Beat Pulse</option>
+					<option value="shake">Sync: Sub Shake</option>
+					<option value="glow">Sync: Neon Glow</option>
+				</select>
+			</div>
+		</div>
 	</section>
 
 	<!-- Quickstart & Installation -->
@@ -90,8 +109,8 @@
 			<article class="card">
 				<header><h4>Via CDN</h4></header>
 				<p>Direct include in HTML for zero-build setups:</p>
-				<pre class="code-block"><code>&lt;link rel="stylesheet" href="https://sol-roth-media.github.io/axiom01/css/axiom-audio.min.css"&gt;
-&lt;script src="https://sol-roth-media.github.io/axiom01/js/axiom-audio.js"&gt;&lt;/script&gt;</code></pre>
+				<pre class="code-block"><code>&lt;link rel="stylesheet" href="https://axiom.solrothdevdesign.com/css/axiom-audio.min.css"&gt;
+&lt;script src="https://axiom.solrothdevdesign.com/js/axiom-audio.js"&gt;&lt;/script&gt;</code></pre>
 			</article>
 		</div>
 		<p>
@@ -346,6 +365,19 @@
 &lt;/div&gt;
 &lt;!-- Pair with: .hero.cinemagraph, figure.discover, and .deckview / .platter --&gt;</code></pre>
 	</section>
+
+	<!-- 7. BPM-SYNCED MOTION & KINETIC CHROMA -->
+	<section class="comp-section">
+		<h2>7. BPM-Synced Motion &amp; Slow Kinetic Chroma</h2>
+		<p>Lock CSS animations to any tempo via <code>--a-bpm</code> (<code>pulse</code>, <code>shake</code>, <code>glow</code>) and pair with <code>[data-kinetic="chroma"]</code> for slow 14-second color-shifting stage headlines.</p>
+		<pre class="code-block"><code>&lt;section style="--a-bpm: 140;"&gt;
+  &lt;h1 data-kinetic="chroma" data-beat-sync="pulse"&gt;Hit harder.&lt;/h1&gt;
+&lt;/section&gt;
+&lt;script type="module"&gt;
+  import { BeatClock } from "./js/axiom-audio.js";
+  const clock = new BeatClock(document.documentElement, 140);
+&lt;/script&gt;</code></pre>
+	</section>
 </main>
 
 <footer class="main">
@@ -353,7 +385,7 @@
 		<div class="brand">
 			<a href="../index.html" class="logo">ax[10]m</a>
 			<p class="tagline">The Semantic Web, Reimagined.</p>
-			<p class="muted tagline-meta">v<span data-release-version>3.2.2</span> &middot; <span data-release-components>83</span> Components &middot; <span data-release-tokens>149</span> Tokens</p>
+			<p class="muted tagline-meta">v<span data-release-version>3.3.0</span> &middot; <span data-release-components>83</span> Components &middot; <span data-release-tokens>149</span> Tokens</p>
 		</div>
 
 		<div class="column">
@@ -371,7 +403,7 @@
 			<h4>Resources</h4>
 			<ul>
 				<li><a href="extensions.html">Extensions Guide</a></li>
-				<li><a href="case-study-live-performance.html">Case Study</a></li>
+				<li><a href="case-study-live-performance.html">Showcase</a></li>
 				<li><a href="styling-guide.html">Styling Guide</a></li>
 				<li><a href="developer-guide.html">Developer Guide</a></li>
 				<li><a href="https://github.com/Sol-Roth-Media/axiom01/blob/main/README.md" target="_blank" rel="noopener">README</a></li>
@@ -405,5 +437,25 @@
 <script src="../js/axicons-base.js"></script>
 <script src="../js/axicons-premium.js"></script>
 <script src="../js/render-icons.js"></script>
+<script>
+	(function () {
+		const box = document.getElementById("bpm-sandbox");
+		const slider = document.getElementById("bpm-slider");
+		const readout = document.getElementById("bpm-readout");
+		const mode = document.getElementById("beat-mode");
+		const text = document.getElementById("kinetic-demo-text");
+		if (slider && box && readout) {
+			slider.addEventListener("input", () => {
+				box.style.setProperty("--a-bpm", slider.value);
+				readout.textContent = slider.value;
+			});
+		}
+		if (mode && text) {
+			mode.addEventListener("change", () => {
+				text.setAttribute("data-beat-sync", mode.value);
+			});
+		}
+	})();
+</script>
 </body>
 </html>

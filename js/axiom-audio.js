@@ -161,3 +161,25 @@ export class StemVideoSwitcher {
     });
   }
 }
+
+/**
+ * BPM Clock Helper (BeatClock)
+ * Syncs CSS `--a-bpm` custom property on any target element (default :root)
+ * so `[data-beat-sync]` animations lock cleanly to live tempo.
+ */
+export class BeatClock {
+  constructor(targetEl = document.documentElement, initialBpm = 140) {
+    this.target = targetEl;
+    this.bpm = initialBpm;
+    this.setBpm(initialBpm);
+  }
+
+  setBpm(bpm) {
+    const clamped = Math.max(40, Math.min(220, Number(bpm) || 128));
+    this.bpm = clamped;
+    if (this.target) {
+      this.target.style.setProperty("--a-bpm", String(clamped));
+    }
+    return clamped;
+  }
+}
