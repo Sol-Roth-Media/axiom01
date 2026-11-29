@@ -803,14 +803,131 @@ figure.discover:focus-within > figcaption {
   50% { background-position: 100% 50%; }
 }
 
+/* --------------------------------------------------------------------------
+   16. RIG / PACKAGE SWITCHER (.rigswitch) — For Booking & Spec Pages
+   -------------------------------------------------------------------------- */
+.rigswitch {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.rigswitch > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.rigswitch > nav > button {
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--a-color-outline, rgba(244, 241, 234, 0.16));
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rigswitch > nav > button[data-state="active"] {
+  border-color: var(--a-color-primary, #38bdf8);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--a-color-primary, #38bdf8);
+}
+
+.rigswitch > article[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   17. CHAPTERED EPISODE PLAYER & A/B TOGGLE (.chapterplayer)
+   -------------------------------------------------------------------------- */
+.chapterplayer {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--a-color-outline, rgba(244, 241, 234, 0.14));
+  border-radius: 10px;
+  background: var(--a-audio-glass-bg, rgba(10, 14, 26, 0.85));
+}
+
+.chapterplayer > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.chapterplayer > nav {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.chapterplayer > nav > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--a-color-outline, rgba(244, 241, 234, 0.12));
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.chapterplayer > nav > button[data-state="active"] {
+  border-color: var(--a-color-primary, #38bdf8);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   18. MULTI-LAYER REACTIVE HERO (.hero.layered — Audio Add-on Only)
+   -------------------------------------------------------------------------- */
+.hero.layered {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(340px, 52vh, 560px);
+  display: grid;
+  place-items: center;
+}
+
+.hero.layered > video,
+.hero.layered > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.hero.layered > img {
+  mix-blend-mode: screen;
+  opacity: 0.42;
+}
+
+.hero.layered > .scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(7, 9, 13, 0.35), rgba(7, 9, 13, 0.92));
+  pointer-events: none;
+}
+
+.hero.layered > div {
+  position: relative;
+  z-index: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero.cinemagraph > video,
+  .hero.layered > video,
   .platter[data-spin="running"],
   [data-beat-sync],
   [data-kinetic="chroma"] {
     animation: none;
   }
-  .hero.cinemagraph > video {
+  .hero.cinemagraph > video,
+  .hero.layered > video {
     display: none;
   }
   [data-kinetic="chroma"] {

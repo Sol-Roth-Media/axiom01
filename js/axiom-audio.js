@@ -183,3 +183,77 @@ export class BeatClock {
     return clamped;
   }
 }
+
+/**
+ * Rig / Package Tier Switcher (.rigswitch)
+ * Toggles [data-tier] buttons and matching <article data-tier="..."> panels.
+ */
+export class RigSwitcher {
+  constructor(rootEl, onChange = null) {
+    this.root = rootEl;
+    this.buttons = rootEl ? Array.from(rootEl.querySelectorAll("nav > button[data-tier]")) : [];
+    this.panels = rootEl ? Array.from(rootEl.querySelectorAll("article[data-tier]")) : [];
+    this.onChange = onChange;
+    this.bind();
+  }
+
+  bind() {
+    this.buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tier = btn.dataset.tier || "";
+        this.buttons.forEach((b) => {
+          b.dataset.state = b === btn ? "active" : "idle";
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        this.panels.forEach((p) => {
+          p.hidden = p.dataset.tier !== tier;
+        });
+        if (typeof this.onChange === "function") this.onChange(tier);
+      });
+    });
+  }
+}
+
+/**
+ * Chaptered Episode Player (.chapterplayer)
+ * Seeks an <audio> element to button[data-time] cues and supports A/B source switching.
+ */
+export class ChapterPlayer {
+  constructor(rootEl) {
+    this.root = rootEl;
+    this.audio = rootEl ? rootEl.querySelector("audio") : null;
+    this.chapters = rootEl ? Array.from(rootEl.querySelectorAll("nav > button[data-time]")) : [];
+    this.abToggle = rootEl ? rootEl.querySelector("[data-ab-toggle]") : null;
+    this.bind();
+  }
+
+  bind() {
+    this.chapters.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = parseFloat(btn.dataset.time || "0");
+        this.chapters.forEach((b) => {
+          b.dataset.state = b === btn ? "active" : "idle";
+        });
+        if (this.audio) {
+          this.audio.currentTime = sec;
+          this.audio.play().catch(() => {});
+        }
+      });
+    });
+
+    if (this.abToggle && this.audio) {
+      this.abToggle.addEventListener("click", () => {
+        const nextMode = this.abToggle.dataset.mode === "b" ? "a" : "b";
+        const nextSrc = nextMode === "b" ? this.abToggle.dataset.srcB : this.abToggle.dataset.srcA;
+        if (!nextSrc) return;
+        const pos = this.audio.currentTime || 0;
+        const wasPlaying = !this.audio.paused;
+        this.abToggle.dataset.mode = nextMode;
+        this.abToggle.textContent = nextMode === "b" ? "Mode: Mastered Chain" : "Mode: Dry Mic";
+        this.audio.src = nextSrc;
+        this.audio.currentTime = pos;
+        if (wasPlaying) this.audio.play().catch(() => {});
+      });
+    }
+  }
+}
