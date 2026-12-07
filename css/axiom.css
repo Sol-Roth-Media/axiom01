@@ -86,6 +86,10 @@
     --a-color-outline: #e2e8f0;
 
     /* Gradients */
+    --a-gradient-ambient:
+        radial-gradient(circle at 78% 0%, color-mix(in srgb, var(--a-color-primary) 22%, transparent), transparent 46%),
+        radial-gradient(circle at 12% 14%, color-mix(in srgb, color-mix(in srgb, var(--a-color-primary) 72%, black) 18%, transparent), transparent 44%),
+        var(--a-color-surface);
     --a-gradient-primary: linear-gradient(135deg, var(--a-color-primary) 0%, color-mix(in srgb, var(--a-color-primary) 70%, #0ea5e9) 100%);
     --a-color-on-gradient: oklch(98% 0 0);
 
@@ -106,7 +110,11 @@
     --a-color-outline: #334155;
     
     --a-color-primary: #3b82f6;
-    --a-gradient-primary: linear-gradient(135deg, color-mix(in oklch, var(--a-color-primary) 55%, black) 0%, color-mix(in oklch, var(--a-color-primary) 35%, black) 100%);
+    --a-gradient-ambient:
+        radial-gradient(circle at 78% 0%, color-mix(in srgb, var(--a-color-primary) 22%, transparent), transparent 46%),
+        radial-gradient(circle at 12% 14%, color-mix(in srgb, color-mix(in srgb, var(--a-color-primary) 72%, black) 18%, transparent), transparent 44%),
+        var(--a-color-surface);
+    --a-gradient-primary: var(--a-gradient-ambient);
     
     --a-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
     --a-shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
@@ -811,7 +819,7 @@ header.main .brand .axicon {
 
 header.main nav > ul.links {
     display: flex;
-    gap: var(--a-space-l);
+    gap: clamp(0.85rem, 1.8vw, var(--a-space-l));
     list-style: none;
     margin: 0;
     padding: 0;
@@ -821,12 +829,19 @@ header.main nav > ul.links {
     height: 100%;
     flex-wrap: nowrap;
     min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+header.main nav > ul.links::-webkit-scrollbar {
+    display: none;
 }
 
 header.main nav > ul.links > li {
     display: flex;
     align-items: center;
     height: 100%;
+    flex-shrink: 0;
 }
 
 header.main nav > ul.links a {
@@ -834,6 +849,7 @@ header.main nav > ul.links a {
     text-decoration: none;
     font-weight: var(--a-font-weight-bold);
     font-size: var(--a-font-size-sm);
+    white-space: nowrap;
     transition: color var(--a-transition-fast) ease;
     display: flex;
     align-items: center;
