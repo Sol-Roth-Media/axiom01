@@ -572,6 +572,7 @@
         text-size-adjust: 100%; text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
         min-width: 360px;
+        scroll-padding-top: 5rem;
         overflow-x: hidden;
         overflow-x: clip;
     }
@@ -620,8 +621,12 @@ li { margin-bottom: var(--a-space-s); }
 .muted { color: var(--a-color-on-surface-variant); }
 .text-center { text-align: center; }
 
-.prose, [data-axiom-text-content], article > p, article > blockquote, article > ul, article > ol, main > p {
+.prose, [data-axiom-text-content], article:not(.card) > p, article:not(.card) > blockquote, article:not(.card) > ul, article:not(.card) > ol, main > p {
     max-width: var(--ax-reading-width, 65ch);
+    margin-left: auto;
+    margin-right: auto;
+}
+.card.text-center > p, .card.ghost > p {
     margin-left: auto;
     margin-right: auto;
 }
@@ -664,7 +669,7 @@ ul.grid { padding-left: 0; list-style: none; }
 .split { display: flex; flex-wrap: wrap; gap: var(--a-space-l); }
 .split > * { flex: 1 1 300px; min-width: 0; }
 
-main > section { margin-top: var(--a-space-xl); margin-bottom: var(--a-space-xl); }
+main > section { margin-top: var(--a-space-xl); margin-bottom: var(--a-space-xl); scroll-margin-top: 5rem; }
 main > section:first-of-type {margin-top: 0;} /* Tightened gap between section header and content */
 main > section > .container > header {
     text-align: center;
@@ -718,6 +723,7 @@ header.main {
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid color-mix(in oklch, var(--a-color-outline) 50%, transparent);
     height: 60px;
+    max-width: none;
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -1993,12 +1999,20 @@ footer.main .bottom {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     gap: var(--a-space-m);
-    padding-top: var(--a-space-xl);
-    margin-top: var(--a-space-xl);
+    width: 100%;
+    max-width: var(--a-layout-max-width);
+    margin: var(--a-space-xl) auto 0;
+    padding: var(--a-space-xl) var(--a-layout-gutter) 0;
     border-top: 1px solid var(--a-color-outline);
     color: var(--a-color-on-surface-variant);
     font-size: var(--a-font-size-sm);
+}
+
+footer.main .content > .bottom {
+    padding-inline: 0;
 }
 
 footer.main .legal {
@@ -2028,6 +2042,10 @@ footer.main .legal a:hover {
         flex-direction: row;
         justify-content: space-between;
     }
+    footer.main .bottom:has(> :only-child) {
+        justify-content: center;
+        text-align: center;
+    }
 }
 
 /* ============================================================================
@@ -2051,7 +2069,7 @@ footer.main .legal a:hover {
    ============================================================================ */
 @media (max-width: 992px) {
     header.main ul.links { display: none !important; }
-    header.main .menu.toggle { display: block; }
+    header.main .menu.toggle { display: inline-flex; }
     header.main.menu-open ul.links {
         display: flex !important;
         flex-direction: column;
@@ -2117,7 +2135,7 @@ footer.main .legal a:hover {
     header.main ul.links { display: none !important; }
 
     .grid, .grid.tight { grid-template-columns: minmax(0, 1fr); }
-    .container { padding-inline: var(--a-space-s); }
+    .container { padding-inline: var(--a-space-m); }
 
     section.hero h1 { font-size: clamp(1.8rem, 9vw, 2.2rem); }
 
