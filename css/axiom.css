@@ -948,20 +948,35 @@ menu.actions { display: flex; flex-wrap: wrap; gap: var(--a-space-m); align-item
 /* ============================================================================
    FORMS & INPUTS
    ============================================================================ */
-.form-group, .field { margin-bottom: var(--a-space-m); display: flex; flex-direction: column; }
-form label, .field label, .form-label { display: block; font-weight: var(--a-font-weight-bold); margin-bottom: var(--a-space-xs); color: var(--a-color-on-surface); }
+.form-group, .field { margin-bottom: var(--a-space-m); display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
+form { min-width: 0; max-width: 100%; }
+form label, .field label, .form-label { display: block; font-weight: var(--a-font-weight-bold); margin-bottom: var(--a-space-xs); color: var(--a-color-on-surface); min-width: 0; max-width: 100%; }
 
-input[type="text"], input[type="password"], input[type="email"], input[type="search"], input[type="number"], input[type="tel"], input[type="url"], select, textarea {
-    display: block; width: 100%; padding: var(--a-space-m); font-size: var(--a-font-size-base); font-family: inherit;
+input[type="text"], input[type="password"], input[type="email"], input[type="search"], input[type="number"], input[type="tel"], input[type="url"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"], select, textarea {
+    display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; padding: var(--a-space-m); font-size: var(--a-font-size-base); font-family: inherit;
     color: var(--a-color-on-surface); background-color: var(--a-color-surface); border: 1px solid var(--a-color-outline); border-radius: var(--a-border-radius-medium);
     transition: border-color var(--a-transition-fast) ease, box-shadow var(--a-transition-fast) ease, background-color var(--a-transition-fast) ease;
     margin-bottom: var(--a-space-m);
+}
+input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"] {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
 }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a-color-primary); box-shadow: 0 0 0 3px color-mix(in oklch, var(--a-color-primary) 25%, transparent); }
 input:invalid:not(:placeholder-shown), textarea:invalid:not(:placeholder-shown), select:invalid:not(:placeholder-shown) { border-color: var(--a-color-error); }
 input:invalid:not(:placeholder-shown):focus, textarea:invalid:not(:placeholder-shown):focus, select:invalid:not(:placeholder-shown):focus { box-shadow: 0 0 0 3px color-mix(in oklch, var(--a-color-error) 25%, transparent); }
 textarea { resize: vertical; min-height: 100px; }
 input:disabled, select:disabled, textarea:disabled { background-color: var(--a-color-surface-variant); color: var(--a-color-text-muted); cursor: not-allowed; opacity: 0.7; }
+form > footer,
+form .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--a-space-s, 0.75rem);
+    align-items: center;
+}
 
 /* Range Slider */
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: var(--a-color-outline); border-radius: var(--a-border-radius-pill); outline: none; cursor: pointer; }
