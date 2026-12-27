@@ -667,6 +667,13 @@
       pre.setAttribute('data-component', 'code-block');
     });
 
+    document.querySelectorAll('[data-copyright-year]').forEach(function (el) {
+      const currentYear = String(new Date().getFullYear());
+      if (el.textContent !== currentYear) {
+        el.textContent = currentYear;
+      }
+    });
+
       window.Axiom.init().catch(function (error) {
         console.error('Axiom: Failed to initialize runtime components.', error);
       });
