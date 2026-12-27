@@ -2,6 +2,23 @@
 
 All notable changes to `axiom01` are documented in this file.
 
+## [3.3.0] - 2026-12-26
+
+### Added
+- **News & Blog Feed Component (`.feed` / `.feed.evergreen`)**: Added `js/components/news-feed.js`, semantic CSS (`.feed`, `.feed.list`, `.feed.featured`, `.feed.evergreen`, `article.post`, `ul.tags`, `nav.pager`, `nav.share`), and `docs/components/news-feed.html`. Supports identity-preserving DOM reordering via `moveBefore()` (with `append()` fallback), chronological and evergreen undated modes (`data-mode="evergreen"`, `data-order`), auto or server-rendered tag filtering, live search, optional URL query sync, client pagination, single `role="status"` announcements, and delegated `[data-copy-link]` share controls.
+- **Axiom01 Publish Editorial Engine**: Added chronological (`blog/`, `news/`) and evergreen (`guides/`) section modes, `FeedBuilder.php` (RSS 2.0, Atom 1.0, JSON Feed 1.1), tag archives, pagination (`rel="prev/next"`), reading time, enhanced SEO/social metadata (`NewsArticle`, `BlogPosting`, `CollectionPage`), `PodcastFeedBuilder.php` iTunes episode tags, and CLI commands `feeds:build` and `new:post`.
+- **Flat-File PHP 8.4/8.5 & SSG Integration Guide**: Added `docs/integration-php-ssr.html` documenting SSG-first compilation, flat-file SSR caching, multi-brand `site.json` OKLCH token contracts, semantic helper primitives, and CLI audit workflows. Linked from `docs/integrations.html`, `docs/overview-quickstart.html`, `docs/extensions.html`, `docs/developer-guide.html`, search index (`js/index-page-manager.js`), and `README.md`.
+- **Native Semantic Media & Form Feedback Primitives**: Styled `<figure>`, `<picture>`, `<figcaption>`, `[aria-invalid="true"]`, and `<output role="status|alert">` directly in `css/axiom-core.css` and `css/axiom.css` with zero utility or BEM classes.
+
+### Fixed
+- **OKLCH Cascade & Token Aliasing**: Fixed unlayered `:root` and `[data-theme="dark"]` hex `--a-color-primary` / `--a-color-secondary` declarations in `css/axiom.css` that previously overrode `@layer axiom.tokens` OKLCH formulas. Added non-circular `--a-chroma-primary` / `--a-chroma-secondary` alias fallbacks across `css/_variables.css`, `css/axiom-core.css`, and `css/axiom.css`.
+- **Package & Footer Version Sync**: Synchronized `@axiom01/core`, `@axiom01/audio`, `packages/core/css/`, and all 84 documentation footers to `3.3.0`.
+
+## [3.2.2] - 2026-09-17
+
+### Fixed
+- Maintenance release synchronizing package manifests, release metadata, and compiled bundles ahead of the `3.3.0` SSG/OKLCH token update.
+
 ## [3.2.0] - 2026-09-17
 
 ### Added

@@ -93,7 +93,7 @@ export class VUMeter {
 
   init(count) {
     if (!this.container) return;
-    this.container.innerHTML = "";
+    this.container.replaceChildren();
     this.segments = [];
 
     for (let i = 0; i < count; i++) {
@@ -114,6 +114,146 @@ export class VUMeter {
     const activeCount = Math.round(val * this.segments.length);
     for (let i = 0; i < this.segments.length; i++) {
       this.segments[i].classList.toggle("lit", i < activeCount);
+    }
+  }
+}
+
+/**
+ * Video-Synced Stem & Sample Switcher (.stemvideo)
+ * Associates each stem/sample button (data-stem, data-video, data-audio)
+ * with a looping video stage feed (skill clips, VFX, or light VJ loops).
+ */
+export class StemVideoSwitcher {
+  constructor(rootEl, onStemChange = null) {
+    this.root = rootEl;
+    this.videoEl = rootEl ? rootEl.querySelector("video") : null;
+    this.buttons = rootEl ? Array.from(rootEl.querySelectorAll("button[data-stem]")) : [];
+    this.onStemChange = onStemChange;
+    this.bind();
+  }
+
+  bind() {
+    this.buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stem = btn.dataset.stem || "";
+        const videoSrc = btn.dataset.video || "";
+        const audioSrc = btn.dataset.audio || "";
+
+        this.buttons.forEach((b) => {
+          b.dataset.state = b === btn ? "active" : "idle";
+        });
+
+        if (this.videoEl && videoSrc && this.videoEl.dataset.activeSrc !== videoSrc) {
+          this.videoEl.style.opacity = "0.25";
+          this.videoEl.src = videoSrc;
+          this.videoEl.dataset.activeSrc = videoSrc;
+          this.videoEl.load();
+          this.videoEl.play().catch(() => {});
+          requestAnimationFrame(() => {
+            this.videoEl.style.opacity = "1";
+          });
+        }
+
+        if (typeof this.onStemChange === "function") {
+          this.onStemChange({ stem, videoSrc, audioSrc, button: btn });
+        }
+      });
+    });
+  }
+}
+
+/**
+ * BPM Clock Helper (BeatClock)
+ * Syncs CSS `--a-bpm` custom property on any target element (default :root)
+ * so `[data-beat-sync]` animations lock cleanly to live tempo.
+ */
+export class BeatClock {
+  constructor(targetEl = document.documentElement, initialBpm = 140) {
+    this.target = targetEl;
+    this.bpm = initialBpm;
+    this.setBpm(initialBpm);
+  }
+
+  setBpm(bpm) {
+    const clamped = Math.max(40, Math.min(220, Number(bpm) || 128));
+    this.bpm = clamped;
+    if (this.target) {
+      this.target.style.setProperty("--a-bpm", String(clamped));
+    }
+    return clamped;
+  }
+}
+
+/**
+ * Rig / Package Tier Switcher (.rigswitch)
+ * Toggles [data-tier] buttons and matching <article data-tier="..."> panels.
+ */
+export class RigSwitcher {
+  constructor(rootEl, onChange = null) {
+    this.root = rootEl;
+    this.buttons = rootEl ? Array.from(rootEl.querySelectorAll("nav > button[data-tier]")) : [];
+    this.panels = rootEl ? Array.from(rootEl.querySelectorAll("article[data-tier]")) : [];
+    this.onChange = onChange;
+    this.bind();
+  }
+
+  bind() {
+    this.buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tier = btn.dataset.tier || "";
+        this.buttons.forEach((b) => {
+          b.dataset.state = b === btn ? "active" : "idle";
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        this.panels.forEach((p) => {
+          p.hidden = p.dataset.tier !== tier;
+        });
+        if (typeof this.onChange === "function") this.onChange(tier);
+      });
+    });
+  }
+}
+
+/**
+ * Chaptered Episode Player (.chapterplayer)
+ * Seeks an <audio> element to button[data-time] cues and supports A/B source switching.
+ */
+export class ChapterPlayer {
+  constructor(rootEl) {
+    this.root = rootEl;
+    this.audio = rootEl ? rootEl.querySelector("audio") : null;
+    this.chapters = rootEl ? Array.from(rootEl.querySelectorAll("nav > button[data-time]")) : [];
+    this.abToggle = rootEl ? rootEl.querySelector("[data-ab-toggle]") : null;
+    this.bind();
+  }
+
+  bind() {
+    this.chapters.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = parseFloat(btn.dataset.time || "0");
+        this.chapters.forEach((b) => {
+          b.dataset.state = b === btn ? "active" : "idle";
+        });
+        if (this.audio) {
+          this.audio.currentTime = sec;
+          this.audio.play().catch(() => {});
+        }
+      });
+    });
+
+    if (this.abToggle && this.audio) {
+      this.abToggle.addEventListener("click", () => {
+        const nextMode = this.abToggle.dataset.mode === "b" ? "a" : "b";
+        const nextSrc = nextMode === "b" ? this.abToggle.dataset.srcB : this.abToggle.dataset.srcA;
+        if (!nextSrc) return;
+        const pos = this.audio.currentTime || 0;
+        const wasPlaying = !this.audio.paused;
+        this.abToggle.dataset.mode = nextMode;
+        this.abToggle.textContent = nextMode === "b" ? "Mode: Mastered Chain" : "Mode: Dry Mic";
+        this.audio.src = nextSrc;
+        this.audio.currentTime = pos;
+        if (wasPlaying) this.audio.play().catch(() => {});
+      });
     }
   }
 }

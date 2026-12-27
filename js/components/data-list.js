@@ -56,7 +56,7 @@ export default {
 
         // Render items
         const renderItems = () => {
-            itemsContainer.innerHTML = '';
+            itemsContainer.replaceChildren();
             itemsContainer.className = `data-list-items data-list-${currentView}`;
 
             items.forEach((item, index) => {

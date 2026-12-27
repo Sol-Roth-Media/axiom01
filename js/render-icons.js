@@ -53,7 +53,7 @@
 
             // Prefer the most recently loaded icon set when names overlap.
             const baseName = name.replace(/-(?:Luxe|Premium)$/i, '');
-            const icon = [...icons].reverse().find(i => 
+            const icon = icons.findLast(i => 
                 i.name.toLowerCase() === name.toLowerCase() ||
                 i.name.toLowerCase() === baseName.toLowerCase()
             );

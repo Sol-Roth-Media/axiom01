@@ -20,7 +20,7 @@ export default {
 
     const render = (files) => {
       revokeAll();
-      list.innerHTML = '';
+      list.replaceChildren();
       Array.from(files).forEach((file, fileIndex) => {
         const url = URL.createObjectURL(file);
         urls.add(url);

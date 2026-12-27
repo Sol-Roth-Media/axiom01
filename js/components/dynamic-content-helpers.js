@@ -69,7 +69,7 @@ export class DynamicListHelper {
      */
     clear() {
         this.items = [];
-        this.container.innerHTML = '';
+        this.container.replaceChildren();
         this._dispatchEvent('dynamic-list-cleared', {});
     }
 
@@ -253,7 +253,7 @@ export class DynamicPaginationHelper {
      */
     _updatePagination() {
         const list = this.container.querySelector('ul') || this.container;
-        list.innerHTML = '';
+        list.replaceChildren();
 
         this.pages.forEach(page => {
             const li = document.createElement('li');

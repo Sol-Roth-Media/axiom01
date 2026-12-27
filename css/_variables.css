@@ -89,7 +89,7 @@
   /* ========================================
      4a. STRUCTURAL TOKENS (Theme Architecture)
      --a-radius    silhouette / border-radius
-     --a-ratio     typographic scale
+     --a-ratio     typographic scale (alias: --a-heading-scale)
      --a-space-unit  vertical rhythm base
      These are overridden per-theme to reshape
      the entire layout without changing markup.
@@ -103,15 +103,17 @@
      ======================================== */
   /* --a-primary / --a-surface-base / --a-surface-raised / --a-text-main
      are theme-injected overrides; the fallbacks below keep the default
-     light-mode OKLCH system active when no theme overrides them. */
-  --a-color-primary: var(--a-primary, oklch(60% var(--chroma-primary) var(--a-hue-primary)));
+     light-mode OKLCH system active when no theme overrides them.
+     Documented aliases (--a-chroma-primary / --a-chroma-secondary) take
+     precedence cleanly when set on :root with zero circularity. */
+  --a-color-primary: var(--a-primary, oklch(60% var(--a-chroma-primary, var(--chroma-primary)) var(--a-hue-primary)));
   --a-color-on-primary: oklch(100% 0 0);
   --a-color-primary-light: oklch(85% 0.05 var(--a-hue-primary));
   --a-color-primary-dark: oklch(40% 0.15 var(--a-hue-primary));
   --a-color-primary-container: oklch(92% 0.03 var(--a-hue-primary));
   --a-color-on-primary-container: oklch(30% 0.15 var(--a-hue-primary));
 
-  --a-color-secondary: oklch(50% var(--chroma-secondary) var(--a-hue-secondary));
+  --a-color-secondary: oklch(50% var(--a-chroma-secondary, var(--chroma-secondary)) var(--a-hue-secondary));
   --a-color-on-secondary: oklch(100% 0 0);
   --a-color-secondary-light: oklch(85% 0.02 var(--a-hue-secondary));
   --a-color-secondary-container: oklch(92% 0.01 var(--a-hue-secondary));

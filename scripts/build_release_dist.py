@@ -79,6 +79,15 @@ def main() -> int:
         copy_tree_required(ROOT / "css", DIST / "css")
         copy_tree_required(ROOT / "js", DIST / "js")
         if (ROOT / "packages").exists():
+            # Keep subpackage bundles aligned with root builds before packaging dist/
+            audio_js_src = ROOT / "js" / "axiom-audio.js"
+            audio_js_pkg = ROOT / "packages" / "audio" / "js" / "axiom-audio.js"
+            if audio_js_src.is_file() and audio_js_pkg.parent.is_dir():
+                shutil.copy2(audio_js_src, audio_js_pkg)
+            audio_css_src = ROOT / "css" / "axiom-audio.min.css"
+            audio_css_pkg = ROOT / "packages" / "audio" / "css" / "axiom-audio.min.css"
+            if audio_css_src.is_file() and audio_css_pkg.parent.is_dir():
+                shutil.copy2(audio_css_src, audio_css_pkg)
             copy_tree_required(ROOT / "packages", DIST / "packages")
         if (ROOT / "favicon").exists():
             copy_tree_required(ROOT / "favicon", DIST / "favicon")

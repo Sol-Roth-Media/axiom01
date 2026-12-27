@@ -132,7 +132,7 @@ export default class Search {
             this.toggleButton.setAttribute('aria-expanded', 'true');
         }
         this.searchInput.value = ''; // Clear previous search
-        this.searchResultsContainer.innerHTML = ''; // Clear previous results
+        this.searchResultsContainer.replaceChildren(); // Clear previous results
         this.searchInput.focus();
         this.trapFocus();
     }
@@ -160,7 +160,7 @@ export default class Search {
     }
 
     renderResults(results) {
-        this.searchResultsContainer.innerHTML = '';
+        this.searchResultsContainer.replaceChildren();
         const ul = document.createElement('ul');
 
         if (results.length === 0) {
@@ -230,7 +230,7 @@ export default class Search {
         this.element.removeAttribute('aria-hidden');
         this.element.classList.remove('is-open');
         this.searchInput.value = '';
-        this.searchResultsContainer.innerHTML = '';
+        this.searchResultsContainer.replaceChildren();
         console.log('Search component destroyed.');
     }
 }

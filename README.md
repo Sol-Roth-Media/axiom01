@@ -12,7 +12,7 @@
 
 - **Pure Semantic HTML**: Built directly on native HTML5 elements (`<article>`, `<header>`, `<main>`, `<footer>`, `<dialog>`, `<details>`) without utility-class soup or BEM conventions.
 - **Minimal Class Density Metric ($D_c \le 1$)**: Exactly one class on component roots extended by intuitive single-word modifiers (`<article class="card deck">`, `<button class="primary">`).
-- **84+ Production-Ready Components**: Buttons, cards, modals, tables, forms, plus pro-audio and live concert suites.
+- **85+ Production-Ready Components**: Buttons, cards, modals, tables, forms, news/evergreen feeds, plus pro-audio and live concert suites.
 - **149 Design Tokens**: OKLCH mathematical color palettes, 22 built-in themes, fluid typographic scales, and elevation systems.
 - **Axifonts Typography Suite**: 9 built-in display, serif, and script font families (`QuietJournal`, `NeoGothic`, `QuicksilverScript`, and more).
 - **3-Tier Icon System**: Base (1,100+ standard), Premium (600+ contextual), and Luxe (324 illustrative 3D vector icons).
@@ -46,6 +46,7 @@ The official `axiom01` npm package ships the complete framework, standalone subp
 - `fonts/` (High-resolution TTF font binaries)
 - `css/axicons.css` (Base icon styles)
 - `js/axiom.js` / `js/axiom.min.js` (Component lifecycle engine)
+- `js/components/news-feed.js` (Chronological & evergreen news/blog feed component)
 - `js/axiom-audio.js` (Audio helpers: `CamelotWheel`, `VUMeter`)
 - `js/axicons-base.js` / `js/axicons-premium.js` / `js/axicons-luxe.js` (1,900+ SVG icons)
 - `packages/core/` (Standalone modular core package)
@@ -137,12 +138,19 @@ blockquote {
 
 ---
 
-## 🧩 Modular Extensions & Addons Architecture
+## Unified v3.3 Ecosystem (Four Composable Layers)
 
-Axiom01 Core is intentionally kept to a featherweight ~15KB gzipped footprint. Specialized domains (pro-audio, synthesizers, 3D WebGL stage controllers) are delivered through **Modular Extension Packs** (`@axiom01/audio`, `css/axiom-audio.min.css`) so general web applications aren't burdened with unwanted bytes.
+Start with a single 15 KB CSS file. Add icons, fonts, live audio UI, or static publishing only when your project needs them:
 
-- **Learn more**: Read the [Axiom01 Extensions Architecture Guide](https://sol-roth-media.github.io/axiom01/docs/extensions.html).
-- **Live Performance Provenance**: See how these components power festival LED walls and 4-deck DJ systems in the [Live Performance Case Study](https://sol-roth-media.github.io/axiom01/docs/case-study-live-performance.html).
+| Pillar | What It Ships | Guide |
+|---|---|---|
+| **`@axiom01/core`** | Semantic HTML5 base, 84 components (incl. v3.3 `<figure>/<picture>`, `[aria-invalid="true"]`, `<output>`), 149 OKLCH tokens, 22 themes | [Quickstart](https://sol-roth-media.github.io/axiom01/docs/overview-quickstart.html) |
+| **`Axicons` & `Axifonts`** | 1,900+ 3-tier SVG icons (Base, Premium, Luxe) and 9 bundled display/editorial fonts | [Axicons](https://sol-roth-media.github.io/axiom01/docs/axicons.html) · [Fonts](https://sol-roth-media.github.io/axiom01/docs/fonts.html) |
+| **`@axiom01/audio`** | Pro-audio & live stage UI (`.padgrid`, `.wheel`, `.prompter`, `.dock`, `.card.deck`, `--a-bpm` motion) | [Audio Suite](https://sol-roth-media.github.io/axiom01/docs/audio-components.html) |
+| **`Axiom01 Publish`** | Zero-Node, zero-database PHP 8.4+ static publisher & flat-file SSR engine (`axiom01-php-engine`) with built-in `Dc <= 1` auditing, RSS, sitemaps, and hardened micro-scripts | [Axiom01 Publish](https://sol-roth-media.github.io/axiom01/docs/integration-php-ssr.html) |
+
+- **Ecosystem Overview**: [Extensions & Addons Architecture](https://sol-roth-media.github.io/axiom01/docs/extensions.html)
+- **Live Performance Provenance**: [Concert Systems Case Study](https://sol-roth-media.github.io/axiom01/docs/case-study-live-performance.html)
 
 ---
 
@@ -173,6 +181,13 @@ Axiom01 Core is intentionally kept to a featherweight ~15KB gzipped footprint. S
 <link rel="stylesheet" href="https://sol-roth-media.github.io/axiom01/css/axicons.css">
 ```
 
+### 4. Multi-Site Publishing (`Axiom01 Publish`)
+
+```bash
+php core/cli.php build:all   # Compile HTML partials + Markdown to dist/{domain}/
+php core/cli.php check:all   # Audit Dc <= 1, zero BEM, JSON-LD, links & PHP syntax
+```
+
 ---
 
 ## Component Model
@@ -195,11 +210,11 @@ Measured directly from the shipped production minified assets:
 
 | Asset | Description | Minified | Gzipped |
 |---|---|---:|---:|
-| `css/axiom.min.css` | Complete Bundle (Core + Audio + Tokens) | 114.2 KB | 17.8 KB |
-| `css/axiom-core.min.css` | Standalone Core Framework | 14.3 KB | 3.4 KB |
-| `css/axiom-audio.min.css` | Pro-Audio Extension Suite | 12.1 KB | 2.6 KB |
+| `css/axiom.min.css` | Complete Bundle (Core + Audio + Tokens) | 114.8 KB | 18.5 KB |
+| `css/axiom-core.min.css` | Standalone Core Framework | 15.0 KB | 3.3 KB |
+| `css/axiom-audio.min.css` | Pro-Audio Extension Suite | 11.8 KB | 2.5 KB |
 | `css/axifonts.css` | 9 Custom Typography Families | 3.2 KB | 0.9 KB |
-| `js/axiom.min.js` | Component Lifecycle Engine | 14.6 KB | 3.9 KB |
+| `js/axiom.min.js` | Component Lifecycle Engine | 14.3 KB | 3.9 KB |
 | `js/axiom-audio.js` | Audio Runtime Helpers (`CamelotWheel`, `VUMeter`) | 4.3 KB | 1.4 KB |
 | `css/axicons.css` | Base Icon Stylesheet | 5.8 KB | 2.0 KB |
 | `js/axicons-base.js` | Base Icon Set (1,100+ standard vectors) | 357.4 KB | 40.9 KB |

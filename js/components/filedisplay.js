@@ -14,7 +14,7 @@ export default {
 
     const render = (files) => {
       clearUrls();
-      list.innerHTML = '';
+      list.replaceChildren();
       Array.from(files).forEach((file) => {
         const item = document.createElement('li');
         const detail = document.createElement('p');

@@ -66,7 +66,7 @@ export default {
 
         // Render playlist
         const render = () => {
-            itemsList.innerHTML = '';
+            itemsList.replaceChildren();
             stats.innerHTML = `<span>${playlistItems.length} tracks</span>`;
 
             playlistItems.forEach((item, index) => {
@@ -195,7 +195,7 @@ export default {
                 (item.artist || '').toLowerCase().includes(term)
             );
 
-            itemsList.innerHTML = '';
+            itemsList.replaceChildren();
             filtered.forEach((item, index) => {
                 const li = document.createElement('li');
                 li.className = 'playlist-item';

@@ -1,48 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Extensions &amp; Addons Architecture - Axiom01</title>
-	<script>
-		(function () {
-			const theme = localStorage.getItem("theme");
-			if (theme) {
-				document.documentElement.setAttribute("data-theme", theme);
-			} else {
-				const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-				document.documentElement.setAttribute("data-theme", prefersDark ? "dark" : "light");
-			}
-		})();
-	</script>
+	<title>Ecosystem &amp; Addons Architecture - Axiom01</title>
+	<meta name="description" content="How @axiom01/core, Axicons &amp; Axifonts, @axiom01/audio, and Axiom01 Publish fit together as one semantic web platform.">
+	<script>(function(){const t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));})();</script>
 	<link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
-	<link rel="stylesheet" href="../css/axiom.css">
-	<link rel="stylesheet" href="../css/axicons.css">
-	<link rel="stylesheet" href="../css/site.css">
+	<link rel="stylesheet" href="../css/axiom.css?v=3.3.2">
+	<link rel="stylesheet" href="../css/axicons.css?v=3.3.2">
+	<link rel="stylesheet" href="../css/site.css?v=3.3.2">
+	<!-- doc-styles.css merged into axiom.css -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-	<!-- doc-styles.css merged into axiom.css -->
-	<style>
-		.arch-grid {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-			gap: var(--a-space-l);
-			margin: var(--a-space-l) 0;
-		}
-		pre.code-block {
-			background: #030712;
-			padding: var(--a-space-m);
-			border-radius: var(--a-border-radius-base);
-			border: 1px solid var(--a-color-outline);
-			font-family: var(--a-font-family-mono);
-			font-size: 0.85rem;
-			overflow-x: auto;
-			color: #e2e8f0;
-			line-height: 1.5;
-			margin: var(--a-space-m) 0;
-		}
-	</style>
 </head>
 <body class="axiom-body">
 <a class="skip" href="#main-content">Skip to main content</a>
@@ -73,150 +44,204 @@
 </header>
 
 <main id="main-content">
-	<section class="hero">
+	<section class="hero" data-band="ecosystem">
 		<div class="container">
-			<span class="badge primary">ARCHITECTURE GUIDE</span>
-			<h1>Axiom01 Extensions &amp; Addons</h1>
-			<p style="font-size: 1.15rem; max-width: 70ch;">
-				How modular domain-specific extension packs bring specialized hardware, audio, and stage telemetry capabilities to Axiom01 while preserving a featherweight ~15KB core footprint.
-			</p>
+			<header>
+				<span class="badge primary">ECOSYSTEM &amp; ADDONS ARCHITECTURE</span>
+				<h1>Axiom01 Core, Packs &amp; Publishing</h1>
+				<p>Every layer stays lean, opt-in, and bound by the same OKLCH token contract and minimal class density (<em>D<sub>c</sub> &le; 1</em>). Take only what your project actually ships.</p>
+			</header>
+			<nav data-actions="center">
+				<a href="integration-php-ssr.html" class="button primary">Explore Axiom01 Publish</a>
+				<a href="audio-components.html" class="button secondary">Explore Audio Pack</a>
+				<a href="case-study-live-performance.html" class="button outline">Read Case Study</a>
+			</nav>
 		</div>
 	</section>
 
-	<div class="container">
-
-	<!-- Section 1: Philosophy -->
 	<section>
-		<h2>1. Why Extensions? The Core vs. Domain Philosophy</h2>
-		<p>
-			Axiom01 is founded on the principle of <strong>Zero Bloat</strong> and minimal class density (<em>D<sub>c</sub> &le; 1</em>). The core framework provides general-purpose semantic primitives (typography, layout grids, buttons, cards, forms, tables, modals) for modern web applications, compressing down to ~15KB gzipped.
-		</p>
-		<p>
-			However, creative and technical industries have specialized interface requirements. For example, live concert systems, synthesizers, and DJ software require polar coordinate Camelot harmonic wheels, ballistic LED peak meters, 16-pad tactile matrices, and live stage teleprompter HUDs.
-		</p>
-		<p>
-			Bundling these niche components directly into Axiom01 Core would penalize general web developers with unneeded CSS and JavaScript bytes. Instead, Axiom01 utilizes a <strong>Modular Extension Pack</strong> architecture:
-		</p>
-		<div class="arch-grid">
-			<article class="card">
-				<header>
-					<h3>Axiom01 Core</h3>
-				</header>
-				<p>Base semantic resets, design tokens, typography, standard components, and layout utilities. Zero external dependencies.</p>
-				<footer>
-					<small style="color: var(--a-color-primary); font-weight: 700;">~15KB Gzipped &middot; General Web</small>
-				</footer>
-			</article>
-			<article class="card">
-				<header>
-					<h3>@axiom01/audio Extension</h3>
-				</header>
-				<p>Pro-audio faders, LED peak meters, Camelot harmonic polar wheel, tactile MPC pad grids, and live teleprompter HUDs.</p>
-				<footer>
-					<small style="color: var(--a-color-secondary); font-weight: 700;">Modular Pack &middot; Live Performance</small>
-				</footer>
-			</article>
+		<div class="container">
+			<header>
+				<h2>1. The Four Pillars of Axiom01</h2>
+				<p>General web apps never pay the byte cost of live stage UIs or publishing compilers. Every capability lives in its own clean layer.</p>
+			</header>
+			<div class="grid">
+				<article class="card" data-pillar="core">
+					<header>
+						<span class="axicon render" data-name="Layout-Luxe" aria-hidden="true"></span>
+						<h3>@axiom01/core</h3>
+						<span class="badge primary">~15 KB</span>
+					</header>
+					<p>Semantic HTML5 resets, 149 OKLCH tokens, 22 themes, 84 UI components, and native v3.3 media &amp; form feedback primitives.</p>
+					<footer>
+						<a href="overview-quickstart.html" class="button outline sm">Quickstart &rarr;</a>
+						<a href="components/semantic-media-forms.html" class="button outline sm">v3.3 Primitives &rarr;</a>
+					</footer>
+				</article>
+
+				<article class="card" data-pillar="assets">
+					<header>
+						<span class="axicon render" data-name="Palette-Luxe" aria-hidden="true"></span>
+						<h3>Axicons &amp; Axifonts</h3>
+						<span class="badge">Icons &amp; Type</span>
+					</header>
+					<p>Three-tier SVG icon library (1,100+ Base, 600+ Premium, 324 Luxe) and nine bundled display, serif, and script typefaces.</p>
+					<footer>
+						<a href="axicons.html" class="button outline sm">Axicons &rarr;</a>
+						<a href="fonts.html" class="button outline sm">Axifonts &rarr;</a>
+					</footer>
+				</article>
+
+				<article class="card" data-pillar="audio">
+					<header>
+						<span class="axicon render" data-name="Lightning-Luxe" aria-hidden="true"></span>
+						<h3>@axiom01/audio</h3>
+						<span class="badge">Stage Pack</span>
+					</header>
+					<p>Pro-audio faders, LED peak meters, Camelot harmonic wheels, tactile pad grids, deck telemetry, and live stage prompters.</p>
+					<footer>
+						<a href="audio-components.html" class="button outline sm">Audio Suite &rarr;</a>
+					</footer>
+				</article>
+
+				<article class="card" data-pillar="publish">
+					<header>
+						<span class="axicon render" data-name="Cloud-Luxe" aria-hidden="true"></span>
+						<h3>Axiom01 Publish</h3>
+						<span class="badge success">SSG &amp; PHP Engine</span>
+					</header>
+					<p>Companion publishing engine that compiles semantic HTML partials and Markdown into static sites with optional PHP forms, SmartLinks, RSS, and automated audits.</p>
+					<footer>
+						<a href="integration-php-ssr.html" class="button primary sm">Open Publish Docs &rarr;</a>
+					</footer>
+				</article>
+			</div>
 		</div>
 	</section>
 
-	<!-- Section 2: Repository & Monorepo Structure -->
 	<section>
-		<h2>2. Where Do Extensions Live? Monorepo Architecture</h2>
-		<p>
-			Axiom01 is maintained as an open-source <strong>monorepo</strong> hosted on GitHub at <a href="https://github.com/Sol-Roth-Media/axiom01" target="_blank" rel="noopener"><strong>github.com/Sol-Roth-Media/axiom01</strong></a>.
-		</p>
-		<p>Inside the repository, modular packages are organized under the <code>packages/</code> directory:</p>
-		<pre class="code-block">axiom01/
-├── css/
-│   ├── axiom.css              # Unified build (Core + Components)
-│   ├── axiom-core.css         # Lightweight standalone core
-│   └── axiom-audio.css        # Pro-audio extension stylesheet
-├── js/
-│   ├── axiom.js               # Core component lifecycle engine
-│   └── axiom-audio.js         # Audio runtime helpers (CamelotWheel, VUMeter)
-└── packages/
-    ├── core/                  # @axiom01/core standalone package
-    │   ├── package.json
-    │   └── css/
-    └── audio/                 # @axiom01/audio standalone extension package
-        ├── package.json
-        ├── css/
-        └── js/</pre>
+		<div class="container">
+			<header>
+				<h2>2. How the Entire Ecosystem Fits Together</h2>
+				<p>From a single CSS custom property to a multi-brand network of audited static sites:</p>
+			</header>
+			<ol data-flow="stack">
+				<li>
+					<small>LAYER 01</small>
+					<strong>Tokens &amp; Semantic HTML</strong>
+					<span>Brand hue, chroma, spacing, and typography live in <code>:root</code> or per-site <code>site.json</code>.</span>
+				</li>
+				<li>
+					<small>LAYER 02</small>
+					<strong>Core, Icons &amp; Packs</strong>
+					<span>Layer <code>axiom.min.css</code> (or 15 KB core), <code>axicons.css</code>, optional <code>@axiom01/audio</code>, and thin brand CSS.</span>
+				</li>
+				<li>
+					<small>LAYER 03</small>
+					<strong>Axiom01 Publish</strong>
+					<span>Compile HTML partials and Markdown to static HTML, RSS, sitemaps, and standalone PHP micro-scripts.</span>
+				</li>
+				<li>
+					<small>LAYER 04</small>
+					<strong>Automated Audit Gate</strong>
+					<span>Verify <em>D<sub>c</sub> &le; 1</em>, zero BEM, valid JSON-LD, <code>php -l</code> cleanliness, and zero broken links.</span>
+				</li>
+			</ol>
+		</div>
 	</section>
 
-	<!-- Section 3: Installation & NPM Packages -->
 	<section>
-		<h2>3. How to Get &amp; Install Extensions</h2>
-		<p>All extensions are published and distributed through the official <strong><code>axiom01</code></strong> package on the NPM registry, as well as via CDN and direct Git submodule inclusion.</p>
+		<div class="container">
+			<header>
+				<h2>3. Three Ways to Use Axiom01</h2>
+				<p>Start simple today and adopt deeper layers only when your project outgrows plain files.</p>
+			</header>
+			<div class="grid">
+				<article class="card" data-pillar="core">
+					<header><h3>Drop-In CSS / CDN</h3></header>
+					<p>Fastest path for landing pages and prototypes. Zero build step required.</p>
+					<pre data-component="code-block" class="code-block"><code>&lt;link rel="stylesheet" href="https://unpkg.com/axiom01@3.3.0/css/axiom.min.css"&gt;
+&lt;link rel="stylesheet" href="https://unpkg.com/axiom01@3.3.0/css/axicons.css"&gt;</code></pre>
+				</article>
+				<article class="card" data-pillar="audio">
+					<header><h3>Modular Packs (npm)</h3></header>
+					<p>Bundle only Core and Audio inside Vite, Next.js, or custom web apps.</p>
+					<pre data-component="code-block" class="code-block"><code>npm install axiom01
 
-		<h3>Method A: Via NPM (Recommended)</h3>
-		<p>Install the unified package in your project:</p>
-		<pre class="code-block"><code class="language-bash">npm install axiom01</code></pre>
-
-		<p>In your HTML or application bundler (Vite, Webpack, Next.js), import Core along with the Audio Extension:</p>
-		<pre class="code-block"><code class="language-html">&lt;!-- Include Core Design System --&gt;
-&lt;link rel="stylesheet" href="node_modules/axiom01/css/axiom.min.css"&gt;
-
-&lt;!-- Include Pro Audio Extension --&gt;
-&lt;link rel="stylesheet" href="node_modules/axiom01/css/axiom-audio.min.css"&gt;
-
-&lt;!-- Optional: Include Audio JavaScript Helpers --&gt;
-&lt;script type="module"&gt;
-  import { CamelotWheel, VUMeter } from './node_modules/axiom01/js/axiom-audio.js';
-  
-  // Attach polar harmonic routing to Camelot wheel
-  CamelotWheel.attach(document.querySelector('.wheel'), (key, details) =&gt; {
-    console.log('Harmonic match:', key, details);
-  });
-&lt;/script&gt;</code></pre>
-
-		<h3>Method B: Direct CDN / GitHub Pages</h3>
-		<p>For zero-build environments, load directly from the official CDN:</p>
-		<pre class="code-block"><code class="language-html">&lt;!-- Axiom01 Core CSS --&gt;
-&lt;link rel="stylesheet" href="https://axiom.solrothdevdesign.com/css/axiom.min.css"&gt;
-
-&lt;!-- Pro Audio Extension Pack CSS --&gt;
-&lt;link rel="stylesheet" href="https://axiom.solrothdevdesign.com/css/axiom-audio.min.css"&gt;
-
-&lt;!-- Audio Extension Runtime Helpers --&gt;
-&lt;script src="https://axiom.solrothdevdesign.com/js/axiom-audio.js"&gt;&lt;/script&gt;</code></pre>
+@import 'axiom01/css/axiom-core.min.css';
+@import 'axiom01/css/axiom-audio.min.css';</code></pre>
+				</article>
+				<article class="card" data-pillar="publish">
+					<header><h3>Axiom01 Publish (SSG / PHP)</h3></header>
+					<p>Manage multiple branded static sites, guides, feeds, and forms from one engine.</p>
+					<pre data-component="code-block" class="code-block"><code>php core/cli.php build:all
+php core/cli.php check:all
+php tests/run_tests.php</code></pre>
+				</article>
+			</div>
+		</div>
 	</section>
 
-	<!-- Section 4: Provenance -->
 	<section>
-		<h2>4. Provenance: Battle-Tested in Live Concert Performance</h2>
-		<p>
-			The <code>@axiom01/audio</code> extension was not conceived as an abstract exercise. It was engineered and forged in production for the <strong>Sol Roth DJ Live Performance &amp; Stage OS</strong>.
-		</p>
-		<p>
-			During live festival and club sets, latency is catastrophic. The live performance system drives:
-		</p>
-		<ul>
-			<li><strong>Stage Prompter HUD:</strong> Auto-scrolling lyrics and live scene prompts locked to 16-bar musical phrasing.</li>
-			<li><strong>Deck Telemetry:</strong> Real-time BPM tracking, Camelot key detection, and waveform meters across 4 active decks.</li>
-			<li><strong>Master 3D Visualizer:</strong> GPU-accelerated Three.js WebGL rendering at a locked 60 FPS on monumental stage LED walls.</li>
-			<li><strong>Multi-Window Sync:</strong> Sub-millisecond state broadcasting across multiple screens and remote mobile VJ controllers.</li>
-		</ul>
-		<p>
-			Read the full breakdown in our <a href="case-study-live-performance.html" style="color: var(--a-color-primary); font-weight: 700;">Live Performance Production Case Study &rarr;</a>
-		</p>
+		<div class="container">
+			<header>
+				<h2>4. Repository &amp; Companion Architecture</h2>
+				<p>The UI framework stays cleanly decoupled from the optional publishing engine so frontend users never download server code.</p>
+			</header>
+			<div class="grid">
+				<article class="card">
+					<header><h3><code>axiom01/</code> (UI Framework)</h3></header>
+					<pre data-component="code-block" class="code-block"><code>axiom01/
+  css/
+    axiom.min.css        # Unified bundle
+    axiom-core.min.css   # Lean 15 KB core
+    axiom-audio.min.css  # Stage &amp; audio pack
+    axifonts.css         # 9 bundled fonts
+  js/
+    axiom.min.js         # Lifecycle runtime
+    axiom-audio.js       # CamelotWheel, VUMeter
+  packages/
+    core/                # @axiom01/core
+    audio/               # @axiom01/audio</code></pre>
+				</article>
+				<article class="card">
+					<header><h3><code>axiom01-php-engine/</code> (Publish Addon)</h3></header>
+					<pre data-component="code-block" class="code-block"><code>axiom01-php-engine/
+  core/
+    Router.php           # Axiom01 HTML5 shell
+    StaticBuilder.php    # SSG dist compiler
+    ContentLoader.php    # Dual .html / .md
+    MarkdownRenderer.php # GFM + .faq + .tablewrap
+    FormHandler.php      # Hardened PHP forms
+    Validator.php        # Dc &lt;= 1 build gate
+    cli.php              # build / audit / check
+  sites/{domain}/        # site.json + content/
+  public/index.php       # Optional SSR entry
+  dist/{domain}/         # Deploy-ready output</code></pre>
+				</article>
+			</div>
+		</div>
 	</section>
 
-	<!-- Section 5: Authoring Specifications -->
 	<section>
-		<h2>5. Authoring Axiom01 Extensions: The Specification</h2>
-		<p>Community and domain-specific extensions must adhere strictly to the <strong>Axiom01 Design Ethos</strong>:</p>
-		<ol>
-			<li><strong>Minimal Class Density (<em>D<sub>c</sub> &le; 1</em>):</strong> Exactly one class on the component's root semantic element (e.g. <code>&lt;nav class="padgrid"&gt;</code>, <code>&lt;section class="prompter"&gt;</code>, <code>&lt;article class="card deck"&gt;</code>).</li>
-			<li><strong>Native Semantic HTML:</strong> Style directly on native elements: <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;progress&gt;</code>, <code>&lt;kbd&gt;</code>.</li>
-			<li><strong>Zero BEM &amp; Zero Utility Classes:</strong> No <code>axiom-*</code> prefixes, no <code>*-header</code> or <code>*-button</code> suffixes, and zero utility chains.</li>
-			<li><strong>Custom Property Integration:</strong> Use the unified Axiom01 token namespace (<code>--a-color-*</code>, <code>--a-space-*</code>, <code>--a-border-radius-*</code>).</li>
-		</ol>
-		<p style="margin-top: var(--a-space-l);">
-			<a href="audio-components.html" class="button primary">Explore Audio Components Guide &rarr;</a>
-		</p>
+		<div class="container">
+			<header>
+				<h2>5. Unified Authoring Contract</h2>
+				<p>Every component pack, icon variant, and Axiom01 Publish template enforces the same four engineering rules:</p>
+			</header>
+			<ol>
+				<li><strong>Minimal Class Density (<em>D<sub>c</sub> &le; 1</em>):</strong> One class on component roots (<code>&lt;aside class="dock"&gt;</code>, <code>&lt;section class="prompter"&gt;</code>, <code>&lt;article class="card deck"&gt;</code>).</li>
+				<li><strong>Native Semantic HTML:</strong> Style directly on <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, and <code>&lt;output&gt;</code>.</li>
+				<li><strong>Zero BEM &amp; Zero Utility Drift:</strong> No <code>axiom-*</code> prefixes, no <code>__</code> or <code>--</code> modifiers, and no inline <code>style=</code> chains.</li>
+				<li><strong>Shared OKLCH Tokens:</strong> Override <code>--a-hue-*</code>, <code>--a-chroma-*</code>, and <code>--a-space-unit</code> once so light, dark, and multi-brand themes stay uniform everywhere.</li>
+			</ol>
+			<nav data-actions>
+				<a href="integration-php-ssr.html" class="button primary">Launch Publish Sandbox &rarr;</a>
+				<a href="components/semantic-media-forms.html" class="button outline">v3.3 Media &amp; Form Primitives</a>
+				<a href="case-study-live-performance.html" class="button outline">Live Concert Case Study</a>
+			</nav>
+		</div>
 	</section>
-	</div>
 </main>
 
 <footer class="main">
@@ -224,7 +249,7 @@
 		<div class="brand">
 			<a href="../index.html" class="logo">ax[10]m</a>
 			<p class="tagline">The Semantic Web, Reimagined.</p>
-			<p class="muted tagline-meta">v<span data-release-version>3.3.0</span> &middot; <span data-release-components>83</span> Components &middot; <span data-release-tokens>149</span> Tokens</p>
+			<p class="muted tagline-meta">v<span data-release-version>3.3.0</span> &middot; <span data-release-components>84</span> Components &middot; <span data-release-tokens>149</span> Tokens</p>
 		</div>
 
 		<div class="column">
@@ -242,10 +267,10 @@
 			<h4>Resources</h4>
 			<ul>
 				<li><a href="extensions.html" aria-current="page">Extensions Guide</a></li>
+				<li><a href="integration-php-ssr.html">Axiom01 Publish</a></li>
 				<li><a href="case-study-live-performance.html">Showcase</a></li>
 				<li><a href="styling-guide.html">Styling Guide</a></li>
 				<li><a href="developer-guide.html">Developer Guide</a></li>
-				<li><a href="https://github.com/Sol-Roth-Media/axiom01/blob/main/README.md" target="_blank" rel="noopener">README</a></li>
 			</ul>
 		</div>
 
@@ -262,7 +287,7 @@
 
 	<div class="content">
 		<div class="bottom">
-			<p class="copyright">&copy; <span data-current-year>2026</span> <strong>Sol Roth Media</strong>. Released under <strong>MIT License</strong>.</p>
+			<p class="copyright">&copy; <span data-current-year></span> <strong>Sol Roth Media</strong>. Released under <strong>MIT License</strong>.</p>
 			<ul class="legal">
 				<li><a href="https://github.com/Sol-Roth-Media/axiom01" target="_blank" rel="noopener" aria-label="GitHub Repository"><span class="axicon render" data-name="GitHub"></span></a></li>
 				<li><a href="https://www.npmjs.com/package/axiom01" target="_blank" rel="noopener" aria-label="NPM Package"><span class="axicon render" data-name="NPM"></span></a></li>
@@ -276,6 +301,7 @@
 <script src="../js/index-page-manager.js"></script>
 <script src="../js/axicons-base.js"></script>
 <script src="../js/axicons-premium.js"></script>
+<script src="../js/axicons-luxe.js"></script>
 <script src="../js/render-icons.js"></script>
 </body>
 </html>

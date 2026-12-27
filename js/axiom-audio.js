@@ -93,7 +93,7 @@ export class VUMeter {
 
   init(count) {
     if (!this.container) return;
-    this.container.innerHTML = "";
+    this.container.replaceChildren();
     this.segments = [];
 
     for (let i = 0; i < count; i++) {

@@ -144,3 +144,300 @@ pre.code-block,
         padding: 0.85rem;
     }
 }
+
+/* ==========================================================================
+   Axiom01 v3.3 Unified Ecosystem & Showcase Layer
+   Zero utility classes, zero BEM. Targets semantic elements + data-*.
+   ========================================================================== */
+
+section[data-band="ecosystem"] {
+    background:
+        radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--a-color-primary) 12%, transparent), transparent 46%),
+        radial-gradient(circle at 86% 14%, rgba(16, 185, 129, 0.10), transparent 44%),
+        var(--a-color-surface);
+    border-top: 1px solid var(--a-color-outline);
+    border-bottom: 1px solid var(--a-color-outline);
+}
+
+section[data-band="ecosystem"] > .container > header {
+    text-align: center;
+    max-width: 70ch;
+    margin: 0 auto var(--a-space-xl);
+}
+
+section[data-band="ecosystem"] > .container > header > .badge {
+    margin-bottom: var(--a-space-s);
+}
+
+section[data-band="ecosystem"] > .container > header > p {
+    margin-inline: auto;
+    color: var(--a-color-on-surface-variant);
+    font-size: 1.08rem;
+    line-height: 1.6;
+}
+
+/* Pillar accent cards */
+article.card[data-pillar] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--a-space-s);
+    border-top: 3px solid var(--a-color-primary);
+    transition: transform var(--a-transition-fast) ease, border-color var(--a-transition-fast) ease, box-shadow var(--a-transition-fast) ease;
+}
+
+article.card[data-pillar]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--a-shadow-medium);
+}
+
+article.card[data-pillar="core"] { border-top-color: var(--a-color-primary); }
+article.card[data-pillar="assets"] { border-top-color: #06b6d4; }
+article.card[data-pillar="audio"] { border-top-color: #f59e0b; }
+article.card[data-pillar="publish"] { border-top-color: #10b981; }
+article.card[data-pillar="showcase"] { border-top-color: #f43f5e; }
+
+article.card[data-pillar] > p {
+    margin: 0;
+    color: var(--a-color-on-surface-variant);
+}
+
+/* Centered quick link strip beneath ecosystem grid */
+p[data-links="inline"] {
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 60ch;
+    margin-inline: auto;
+    margin-bottom: 0;
+    color: var(--a-color-on-surface-variant);
+}
+
+/* 4-step connected visual stack pipeline */
+ol[data-flow="stack"] {
+    list-style: none;
+    padding: 0;
+    margin: var(--a-space-l) 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+ol[data-flow="stack"] > li {
+    position: relative;
+    padding: var(--a-space-m) var(--a-space-m) var(--a-space-l);
+    background: var(--a-color-surface-variant);
+    border: 1px solid var(--a-color-outline);
+    border-radius: var(--a-border-radius-large);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+ol[data-flow="stack"] > li::after {
+    content: "\2192";
+    position: absolute;
+    right: -0.95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--a-font-family-mono);
+    font-weight: 700;
+    color: var(--a-color-primary);
+    pointer-events: none;
+    z-index: 2;
+}
+
+ol[data-flow="stack"] > li:last-child::after {
+    content: none;
+}
+
+ol[data-flow="stack"] > li > small {
+    font-family: var(--a-font-family-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--a-color-primary);
+}
+
+ol[data-flow="stack"] > li > strong {
+    font-size: 1.02rem;
+    line-height: 1.3;
+    color: var(--a-color-on-surface);
+}
+
+ol[data-flow="stack"] > li > span {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--a-color-on-surface-variant);
+}
+
+@media (max-width: 960px) {
+    ol[data-flow="stack"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    ol[data-flow="stack"] > li::after {
+        content: none;
+    }
+}
+
+@media (max-width: 560px) {
+    ol[data-flow="stack"] {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Metric strip */
+div[data-metrics="strip"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: var(--a-space-m);
+    margin: var(--a-space-l) 0;
+}
+
+div[data-metrics="strip"] > article {
+    text-align: center;
+    padding: var(--a-space-m);
+    border: 1px solid var(--a-color-outline);
+    border-top: 3px solid var(--a-color-primary);
+    border-radius: var(--a-border-radius-large);
+    background: var(--a-color-surface-variant);
+}
+
+div[data-metrics="strip"] > article > strong {
+    font-family: var(--a-font-family-mono);
+    font-size: clamp(1.75rem, 3vw, 2.3rem);
+    color: var(--a-color-primary);
+    display: block;
+    line-height: 1.1;
+    margin-bottom: 0.35rem;
+}
+
+div[data-metrics="strip"] > article > h3 {
+    font-size: 1rem;
+    margin: 0 0 0.25rem;
+}
+
+div[data-metrics="strip"] > article > p {
+    font-size: 0.88rem;
+    margin: 0;
+    color: var(--a-color-on-surface-variant);
+}
+
+/* Interactive preview stage */
+div[data-stage="preview"] {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background:
+        radial-gradient(circle at 82% 10%, color-mix(in srgb, var(--a-color-primary) 11%, transparent), transparent 46%),
+        var(--a-color-surface-variant);
+    border: 1px solid var(--a-color-outline);
+    border-radius: var(--a-border-radius-large);
+    margin: var(--a-space-m) 0;
+    display: grid;
+    gap: var(--a-space-l);
+}
+
+div[data-controls] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--a-space-m);
+    align-items: end;
+}
+
+div[data-controls] label {
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--a-font-family-mono);
+    font-size: 0.82rem;
+    color: var(--a-color-on-surface);
+}
+
+div[data-controls] output {
+    font-weight: 700;
+    color: var(--a-color-primary);
+}
+
+div[data-sandbox="grid"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--a-space-m);
+    align-items: start;
+}
+
+article[data-demo="brand-card"] {
+    background: var(--a-color-surface);
+    border: 1px solid var(--a-color-outline);
+    border-top: 4px solid var(--demo-primary, var(--a-color-primary));
+    border-radius: var(--a-border-radius-large);
+    padding: var(--a-space-l);
+    display: grid;
+    gap: 0.75rem;
+}
+
+article[data-demo="brand-card"] > small {
+    font-family: var(--a-font-family-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--demo-primary, var(--a-color-primary));
+}
+
+article[data-demo="brand-card"] > h3 {
+    margin: 0;
+}
+
+article[data-demo="brand-card"] > p {
+    margin: 0;
+    color: var(--a-color-on-surface-variant);
+}
+
+article[data-demo="brand-card"] button[data-demo-btn] {
+    background: var(--demo-primary, var(--a-color-primary));
+    color: #ffffff;
+    border-color: transparent;
+}
+
+/* Comparison cards */
+div[data-compare="grid"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: var(--a-space-l);
+    margin: var(--a-space-l) 0;
+}
+
+article.card[data-compare="bad"] {
+    border-color: rgba(239, 68, 68, 0.45);
+}
+
+article.card[data-compare="good"] {
+    border-color: rgba(16, 185, 129, 0.55);
+}
+
+/* Consistent dark terminal code blocks across docs */
+main pre.code-block,
+main pre[data-component="code-block"] {
+    background: #070b14;
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: var(--a-border-radius-large);
+    padding: var(--a-space-m) var(--a-space-l);
+    font-family: var(--a-font-family-mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin: var(--a-space-m) 0;
+}
+
+main pre.code-block code,
+main pre[data-component="code-block"] code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+/* Table readability inside docs */
+div[data-table="wrap"] {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: var(--a-space-m) 0;
+}

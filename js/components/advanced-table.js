@@ -171,7 +171,7 @@ export default {
 
             // Update table body
             const tbody = table.querySelector('tbody');
-            tbody.innerHTML = '';
+            tbody.replaceChildren();
 
             const startIdx = (currentPage - 1) * itemsPerPage;
             const pageData = filteredData.slice(startIdx, startIdx + itemsPerPage);
@@ -199,7 +199,7 @@ export default {
 
         const updatePagination = () => {
             const totalPages = Math.ceil(filteredData.length / itemsPerPage);
-            paginationContainer.innerHTML = '';
+            paginationContainer.replaceChildren();
 
             const pageInfo = document.createElement('span');
             pageInfo.className = 'pagination-info';
