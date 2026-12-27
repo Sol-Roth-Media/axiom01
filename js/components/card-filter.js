@@ -100,8 +100,7 @@ export default {
 				fragment.appendChild(button);
 			});
 
-			categoryNav.innerHTML = '';
-			categoryNav.appendChild(fragment);
+			categoryNav.replaceChildren(fragment);
 		}
 
 		function renderCategoryData(items) {

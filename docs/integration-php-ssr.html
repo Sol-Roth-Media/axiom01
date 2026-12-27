@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Axiom01 Publish - Static Site Generator &amp; Flat-File PHP Engine</title>
+	<meta name="description" content="Axiom01 Publish compiles semantic HTML partials and Markdown guides into fast static sites with optional PHP 8.4+ forms, SmartLinks, RSS feeds, and automated Dc <= 1 audits.">
+	<script>(function(){const t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));})();</script>
+	<link rel="stylesheet" href="../css/axiom.css?v=3.3.2">
+	<link rel="stylesheet" href="../css/axicons.css?v=3.3.2">
+	<link rel="stylesheet" href="../css/site.css?v=3.3.2">
+	<!-- doc-styles.css merged into axiom.css -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="axiom-body">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="main" data-component="mobile-navbar">
+	<nav role="navigation" aria-label="Main Navigation">
+		<a href="../index.html" class="brand" aria-label="Axiom01 Home">ax[10]m</a>
+		<ul class="links">
+			<li><a href="overview-quickstart.html">Get Started</a></li>
+			<li><a href="components-overview.html">Docs</a></li>
+			<li><a href="axicons.html">Icons</a></li>
+			<li><a href="extensions.html" class="active" aria-current="page">Extensions</a></li>
+			<li><a href="case-study-live-performance.html">Showcase</a></li>
+		</ul>
+		<div class="actions">
+			<button class="search toggle" aria-label="Open Search">
+				<span class="axicon" aria-hidden="true"><svg viewBox="0 0 128 128" fill="none"><circle cx="52" cy="52" r="40" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 80l32 32" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+			</button>
+			<button class="theme toggle" id="theme-toggle" aria-label="Toggle dark mode">
+				<span class="axicon moon" aria-hidden="true"><svg viewBox="0 0 128 128" fill="none"><path d="M96 76a40 40 0 1 1-64-32 40 40 0 0 0 64 32z" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+				<span class="axicon sun" aria-hidden="true"><svg viewBox="0 0 128 128" fill="none"><circle cx="64" cy="64" r="32" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 8v16M64 104v16M24 64H8M120 64h-16M32 32l-16-16M112 112l-16-16M32 96l-16 16M112 32l-16-16" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+			</button>
+			<button class="menu toggle" aria-label="Toggle Menu">
+				<span class="axicon" aria-hidden="true"><svg viewBox="0 0 128 128" fill="none"><path d="M16 32h96M16 64h96M16 96h96" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+			</button>
+		</div>
+	</nav>
+</header>
+
+<main id="main-content">
+	<section class="hero" data-band="ecosystem">
+		<div class="container">
+			<header>
+				<span class="badge success">OFFICIAL PUBLISHING ADDON</span>
+				<h1>Axiom01 Publish</h1>
+				<p>Ship multi-brand static websites, Markdown editorial hubs, podcast feeds, and hardened contact forms directly from your Axiom01 design system. No Node bundler, no database, no plugin bloat.</p>
+			</header>
+			<nav data-actions="center">
+				<a href="#publish-sandbox" class="button primary">Try Interactive Sandbox</a>
+				<a href="#deployment-modes" class="button secondary">Compare 3 Modes</a>
+				<a href="extensions.html" class="button outline">All Addons</a>
+			</nav>
+		</div>
+	</section>
+
+	<section>
+		<div class="container">
+			<div data-metrics="strip">
+				<article>
+					<strong>0 DB</strong>
+					<h3>Flat-File Storage</h3>
+					<p>Content lives in versioned Markdown, HTML partials, and JSON config.</p>
+				</article>
+				<article>
+					<strong>0 Node</strong>
+					<h3>Pure PHP 8.4+</h3>
+					<p>Compile and audit on macOS, Linux, or standard shared hosting.</p>
+				</article>
+				<article>
+					<strong>D<sub>c</sub> &le; 1</strong>
+					<h3>Built-In Audit Gate</h3>
+					<p>Every build checks semantics, JSON-LD, links, and privacy rules.</p>
+				</article>
+				<article>
+					<strong>3 Modes</strong>
+					<h3>SSG &middot; Hybrid &middot; SSR</h3>
+					<p>Static HTML anywhere, PHP micro-scripts, or cached flat-file SSR.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section id="publish-sandbox">
+		<div class="container">
+			<header>
+				<h2>Interactive Config &amp; Build Sandbox</h2>
+				<p>Dial in an OKLCH brand hue, chroma, and deployment mode to preview how one <code>site.json</code> shapes both the rendered Axiom01 UI and the exact output files in <code>dist/example.com/</code>.</p>
+			</header>
+
+			<div data-stage="preview">
+				<div data-controls>
+					<label for="pub-hue">
+						Primary Hue: <output id="pub-hue-val">250</output>&deg;
+						<input id="pub-hue" type="range" min="0" max="360" value="250">
+					</label>
+					<label for="pub-chroma">
+						Chroma: <output id="pub-chroma-val">0.16</output>
+						<input id="pub-chroma" type="range" min="0.06" max="0.22" step="0.01" value="0.16">
+					</label>
+					<label for="pub-mode">
+						Deployment Mode
+						<select id="pub-mode">
+							<option value="ssg">Mode 1: Pure Static HTML</option>
+							<option value="hybrid" selected>Mode 2: Hybrid Static + PHP Scripts</option>
+							<option value="ssr">Mode 3: Flat-File PHP SSR</option>
+						</select>
+					</label>
+				</div>
+
+				<div data-sandbox="grid">
+					<article id="pub-preview-card" data-demo="brand-card">
+						<small id="pub-mode-badge">HYBRID STATIC + PHP</small>
+						<h3>Example Studio</h3>
+						<p>Brand colors derive automatically from OKLCH tokens while layout, typography, and accessibility stay locked to Axiom01 Core.</p>
+						<footer>
+							<button type="button" data-demo-btn>Request Availability</button>
+						</footer>
+					</article>
+
+					<pre data-component="code-block" class="code-block"><code id="pub-site-json"></code></pre>
+				</div>
+
+				<pre data-component="code-block" class="code-block"><code id="pub-dist-tree"></code></pre>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="container">
+			<header>
+				<h2>Why Axiom01 Publish Instead of a Heavy Stack?</h2>
+				<p>Most static generators trade a heavy backend for a 400 MB JavaScript toolchain. Axiom01 Publish keeps the entire pipeline small enough to read in an afternoon.</p>
+			</header>
+
+			<div data-compare="grid">
+				<article class="card" data-compare="bad">
+					<header>
+						<h3>Conventional CMS / JS Stack</h3>
+						<span class="badge">High Overhead</span>
+					</header>
+					<ul>
+						<li>400+ MB <code>node_modules</code> and fragile plugin trees</li>
+						<li>Database migrations, admin login surface, constant patching</li>
+						<li>Themes that dump 20+ utility classes on every element</li>
+						<li>Broken links and bad schema caught only after deploy</li>
+					</ul>
+				</article>
+				<article class="card" data-compare="good">
+					<header>
+						<h3>Axiom01 Publish</h3>
+						<span class="badge success">Zero Bloat</span>
+					</header>
+					<ul>
+						<li>Zero Node dependencies, zero database, plain Git-tracked files</li>
+						<li>Mix bespoke semantic HTML landing pages with Markdown guides</li>
+						<li>Shared OKLCH token config drives every brand from one engine</li>
+						<li>Built-in <code>Validator.php</code> audits every build before upload</li>
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="container">
+			<header>
+				<h2>How It Fits Into the Axiom01 Ecosystem</h2>
+				<p>Axiom01 Publish sits cleanly on top of <code>@axiom01/core</code>, <code>Axicons &amp; Axifonts</code>, and optional <code>@axiom01/audio</code>, turning design primitives into audited production websites.</p>
+			</header>
+
+			<ol data-flow="stack">
+				<li>
+					<small>01 &middot; AUTHOR</small>
+					<strong>Config + Dual Content</strong>
+					<span>Define brand tokens in <code>site.json</code>; write landing pages as semantic <code>.html</code> partials and guides as <code>.md</code>.</span>
+				</li>
+				<li>
+					<small>02 &middot; COMPOSE</small>
+					<strong>Axiom01 UI Layer</strong>
+					<span><code>Router.php</code> injects full <code>axiom.min.css</code> (or 15 KB core), <code>axicons.css</code>, optional audio pack, and your thin brand theme.</span>
+				</li>
+				<li>
+					<small>03 &middot; PUBLISH</small>
+					<strong>Static + Micro-Scripts</strong>
+					<span><code>StaticBuilder.php</code> emits HTML, CSS, RSS, and sitemaps plus optional standalone PHP scripts for forms and SmartLinks.</span>
+				</li>
+				<li>
+					<small>04 &middot; VERIFY</small>
+					<strong>Automated Audit Gate</strong>
+					<span><code>Validator.php</code> enforces <em>D<sub>c</sub> &le; 1</em>, zero BEM, valid JSON-LD, <code>php -l</code> cleanliness, and zero broken assets.</span>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section id="deployment-modes">
+		<div class="container">
+			<header>
+				<h2>Three Ways to Deploy</h2>
+				<p>Switch modes per site without rewriting your content or templates.</p>
+			</header>
+
+			<div>
+				<menu class="tabs" role="tablist" aria-label="Deployment modes">
+					<button role="tab" aria-selected="true" aria-controls="panel-mode-ssg" id="tab-mode-ssg">Mode 1: Pure SSG</button>
+					<button role="tab" aria-selected="false" aria-controls="panel-mode-hybrid" id="tab-mode-hybrid">Mode 2: Hybrid Static + PHP</button>
+					<button role="tab" aria-selected="false" aria-controls="panel-mode-ssr" id="tab-mode-ssr">Mode 3: Flat-File SSR</button>
+				</menu>
+
+				<div id="panel-mode-ssg" role="tabpanel">
+					<article class="card">
+						<h3>Pure Static Output (Any Host)</h3>
+						<p>Compile <code>dist/example.com/</code> to plain HTML, CSS, JS, RSS, <code>sitemap.xml</code>, and <code>robots.txt</code>. Deploy directly to GitHub Pages, Netlify, Cloudflare Pages, or Apache with zero server runtime.</p>
+						<pre data-component="code-block" class="code-block"><code>php core/cli.php build example.com
+php core/cli.php audit:dist example.com</code></pre>
+					</article>
+				</div>
+
+				<div id="panel-mode-hybrid" role="tabpanel" hidden>
+					<article class="card">
+						<h3>Hybrid Static + Hardened PHP Micro-Scripts (Shared Hosting)</h3>
+						<p>Serve instantaneous static HTML pages while standalone PHP endpoints handle contact inquiries (<code>api/inquire.php</code>) and allowlisted SmartLinks (<code>go/index.php</code>) with file-locked JSONL logs and locked <code>private/.htaccess</code> directories.</p>
+						<pre data-component="code-block" class="code-block"><code>php core/cli.php build:all
+php core/cli.php check:all   # Verifies php -l, private/.htaccess, links &amp; Dc &lt;= 1</code></pre>
+					</article>
+				</div>
+
+				<div id="panel-mode-ssr" role="tabpanel" hidden>
+					<article class="card">
+						<h3>Flat-File Disk-Cached SSR (Dynamic Schedules &amp; Downloads)</h3>
+						<p>Point your document root at <code>public/index.php</code>. <code>Router.php</code> and <code>Cache.php</code> serve query-normalized disk-cached pages (<code>X-Axiom-Cache: MISS/HIT</code>) alongside live <code>.ics</code> availability tables and logged private downloads.</p>
+						<pre data-component="code-block" class="code-block"><code># Local SSR preview
+php -S 127.0.0.1:8080 -t public
+curl -sI http://127.0.0.1:8080/ | grep X-Axiom-Cache</code></pre>
+					</article>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="container">
+			<header>
+				<h2>Dual Content Authoring</h2>
+				<p>High-impact brand homepages stay visually rich while editorial guides stay effortless to write.</p>
+			</header>
+			<div data-table="wrap">
+				<table>
+					<thead>
+						<tr><th>Format</th><th>Location</th><th>Best Used For</th></tr>
+					</thead>
+					<tbody>
+						<tr><td><strong>Semantic HTML Partial</strong></td><td><code>content/pages/*.html</code></td><td>Full-bleed split heroes, portrait frames, audio players, custom interactive forms, and press sheets.</td></tr>
+						<tr><td><strong>Markdown + JSON Frontmatter</strong></td><td><code>content/guides/*.md</code>, <code>blog/*.md</code>, <code>news/*.md</code>, <code>episodes/*.md</code></td><td>Date-sorted blog/news feeds, tag archives, pagination (<code>rel="prev/next"</code>), reading time, <code>.tablewrap</code>, <code>.faq</code>, RSS/Atom/JSON feeds, and <code>cli.php new:post</code> scaffolding.</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="container">
+			<header>
+				<h2>Core Module Map</h2>
+				<p>Sixteen focused, zero-dependency PHP 8.4/8.5 classes organized into four clear layers.</p>
+			</header>
+			<div class="grid">
+				<article class="card" data-pillar="core">
+					<header><h3>Content &amp; Routing</h3></header>
+					<ul>
+						<li><code>bootstrap.php</code>: safe host allowlist &amp; config loader</li>
+						<li><code>ContentLoader.php</code>: dual <code>.html</code> / <code>.md</code> loader</li>
+						<li><code>MarkdownRenderer.php</code>: XSS-safe GFM, <code>.tablewrap</code>, <code>.faq</code></li>
+						<li><code>Router.php</code>: canonical Axiom01 navbar, footer &amp; guides</li>
+					</ul>
+				</article>
+				<article class="card" data-pillar="assets">
+					<header><h3>SEO, Schemas &amp; Feeds</h3></header>
+					<ul>
+						<li><code>SeoSchema.php</code>: canonical, OG, Twitter, <code>NewsArticle</code>, <code>BlogPosting</code>, <code>CollectionPage</code> &amp; feed discovery</li>
+						<li><code>FeedBuilder.php</code>: RSS 2.0 (<code>rss.xml</code>), Atom 1.0 (<code>atom.xml</code>), JSON Feed 1.1 (<code>feed.json</code>)</li>
+						<li><code>EventSchema.php</code>: <code>MusicEvent</code> / <code>Event</code> structured data</li>
+						<li><code>SitemapBuilder.php</code> &amp; <code>PodcastFeedBuilder.php</code>: XML sitemaps, tag archives &amp; iTunes RSS 2.0</li>
+					</ul>
+				</article>
+				<article class="card" data-pillar="audio">
+					<header><h3>Hardened Micro-Scripts</h3></header>
+					<ul>
+						<li><code>FormHandler.php</code>: CSRF, honeypot, dwell, rate limit &amp; JSONL</li>
+						<li><code>Redirector.php</code>: allowlisted <code>/go/{slug}</code> 302 &amp; 301 maps</li>
+						<li><code>CalendarService.php</code>: HTTPS <code>.ics</code> + <code>busy_only</code> privacy mask</li>
+						<li><code>PressKitDownload.php</code> &amp; <code>LiveStatus.php</code></li>
+					</ul>
+				</article>
+				<article class="card" data-pillar="publish">
+					<header><h3>Build, Cache &amp; Audit</h3></header>
+					<ul>
+						<li><code>StaticBuilder.php</code>: deterministic <code>dist/{domain}/</code> compiler</li>
+						<li><code>MicroEndpointBuilder.php</code>: standalone PHP endpoint emitter</li>
+						<li><code>Cache.php</code>: query-normalized atomic disk cache</li>
+						<li><code>Validator.php</code> &amp; <code>cli.php</code>: <em>D<sub>c</sub> &le; 1</em> &amp; link gate</li>
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="container">
+			<article class="card" data-pillar="core">
+				<header>
+					<span class="axicon render" data-name="Shield-Luxe" aria-hidden="true"></span>
+					<h3>Pairs Directly With v3.3 Native Primitives</h3>
+					<span class="badge primary">NEW IN v3.3</span>
+				</header>
+				<p><code>AssetManager::picture()</code> emits zero-CLS <code>&lt;figure&gt;&lt;picture&gt;&lt;figcaption&gt;</code> markup, while <code>FormHandler</code> JSON responses map directly into <code>[aria-invalid="true"]</code> and live <code>&lt;output role="status|alert"&gt;</code> banners.</p>
+				<footer>
+					<a href="components/semantic-media-forms.html" class="button primary">Try Interactive Media &amp; Form Demo &rarr;</a>
+					<a href="extensions.html" class="button outline">Back to Ecosystem Hub</a>
+				</footer>
+			</article>
+		</div>
+	</section>
+</main>
+
+<footer class="main">
+	<div class="content">
+		<div class="brand">
+			<a href="../index.html" class="logo">ax[10]m</a>
+			<p class="tagline">The Semantic Web, Reimagined.</p>
+			<p class="muted tagline-meta">v<span data-release-version>3.3.0</span> &middot; <span data-release-components>84</span> Components &middot; <span data-release-tokens>149</span> Tokens</p>
+		</div>
+
+		<div class="column">
+			<h4>Product</h4>
+			<ul>
+				<li><a href="components-overview.html">All Components</a></li>
+				<li><a href="axicons.html">Icon Library</a></li>
+				<li><a href="colors-advanced.html">Colors &amp; Tokens</a></li>
+				<li><a href="audio-components.html">Audio Pack</a></li>
+				<li><a href="overview-quickstart.html">Get Started</a></li>
+			</ul>
+		</div>
+
+		<div class="column">
+			<h4>Resources</h4>
+			<ul>
+				<li><a href="extensions.html">Extensions Guide</a></li>
+				<li><a href="integration-php-ssr.html" aria-current="page">Axiom01 Publish</a></li>
+				<li><a href="styling-guide.html">Styling Guide</a></li>
+				<li><a href="developer-guide.html">Developer Guide</a></li>
+				<li><a href="../README.md" target="_blank">README</a></li>
+			</ul>
+		</div>
+
+		<div class="column">
+			<h4>Community</h4>
+			<ul>
+				<li><a href="https://github.com/Sol-Roth-Media/axiom01" target="_blank" rel="noopener">GitHub Repository</a></li>
+				<li><a href="https://github.com/Sol-Roth-Media/axiom01/issues" target="_blank" rel="noopener">Report Issues</a></li>
+				<li><a href="https://solrothdevdesign.com" target="_blank" rel="noopener">Sol Roth Dev &amp; Design</a></li>
+				<li><a href="https://www.npmjs.com/package/axiom01" target="_blank" rel="noopener">NPM Package</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="content">
+		<div class="bottom">
+			<p class="copyright">&copy; <span data-current-year></span> <strong>Sol Roth Media</strong>. Released under <strong>MIT License</strong>.</p>
+			<ul class="legal">
+				<li><a href="https://github.com/Sol-Roth-Media/axiom01" target="_blank" rel="noopener" aria-label="GitHub Repository"><span class="axicon render" data-name="GitHub"></span></a></li>
+				<li><a href="https://www.npmjs.com/package/axiom01" target="_blank" rel="noopener" aria-label="NPM Package"><span class="axicon render" data-name="NPM"></span></a></li>
+				<li><button id="scroll-to-top" class="scroll-top" data-scroll-top aria-label="Scroll to top"><span class="axicon render" data-name="Arrow-Up"></span></button></li>
+			</ul>
+		</div>
+	</div>
+</footer>
+
+<script>
+(function () {
+	const hueEl = document.getElementById('pub-hue');
+	const chromaEl = document.getElementById('pub-chroma');
+	const modeEl = document.getElementById('pub-mode');
+	const hueOut = document.getElementById('pub-hue-val');
+	const chromaOut = document.getElementById('pub-chroma-val');
+	const badgeEl = document.getElementById('pub-mode-badge');
+	const cardEl = document.getElementById('pub-preview-card');
+	const jsonEl = document.getElementById('pub-site-json');
+	const treeEl = document.getElementById('pub-dist-tree');
+	if (!hueEl || !chromaEl || !modeEl || !cardEl || !jsonEl || !treeEl) return;
+
+	const trees = {
+		ssg: [
+			'# Mode 1: Pure Static Output (host anywhere)',
+			'dist/example.com/',
+			'  index.html                  # Semantic HTML partial + Axiom01 v3.3',
+			'  guides/index.html           # Illustrated guide index + FAQPage JSON-LD',
+			'  guides/getting-started.html # Markdown guide + .tablewrap + .faq',
+			'  css/axiom.min.css           # Unified CSS (or 15 KB axiom-core.min.css)',
+			'  css/site-tokens.css         # Generated OKLCH token overrides',
+			'  feed.xml                    # Optional iTunes RSS 2.0 feed',
+			'  sitemap.xml  &  robots.txt  # Draft & noindex routes auto-excluded'
+		].join('\n'),
+		hybrid: [
+			'# Mode 2: Hybrid Static + Hardened PHP Micro-Scripts',
+			'dist/example.com/',
+			'  index.html                  # Instant static HTML',
+			'  guides/*.html               # Pre-compiled Markdown SEO guides',
+			'  css/ + js/ + img/           # Self-hosted Axiom01 + brand assets',
+			'  api/inquire.php             # CSRF, honeypot, rate limit (429) & JSONL',
+			'  api/private/.htaccess       # Require all denied',
+			'  go/index.php                # Allowlisted 302 SmartLinks + click log',
+			'  go/private/.htaccess        # Require all denied',
+			'  sitemap.xml  &  robots.txt'
+		].join('\n'),
+		ssr: [
+			'# Mode 3: Flat-File Disk-Cached PHP SSR',
+			'public/',
+			'  index.php                   # Router + Cache (X-Axiom-Cache: MISS/HIT)',
+			'  .htaccess                   # Security headers + clean URL rewrites',
+			'cache/example.com/            # Query-normalized atomic HTML cache',
+			'core/CalendarService.php      # Live HTTPS .ics with busy_only masking',
+			'core/PressKitDownload.php     # Logged private asset downloads',
+			'core/LiveStatus.php           # Cached live announcement banner'
+		].join('\n')
+	};
+
+	const badges = {
+		ssg: 'PURE STATIC HTML',
+		hybrid: 'HYBRID STATIC + PHP',
+		ssr: 'FLAT-FILE PHP SSR'
+	};
+
+	function render() {
+		const h = hueEl.value;
+		const c = chromaEl.value;
+		const m = modeEl.value;
+		hueOut.textContent = h;
+		chromaOut.textContent = c;
+		badgeEl.textContent = badges[m] || badges.hybrid;
+		cardEl.style.setProperty('--demo-primary', 'oklch(62% ' + c + ' ' + h + ')');
+		jsonEl.textContent = JSON.stringify({
+			name: 'Example Studio',
+			domain: 'example.com',
+			mode: m,
+			use_core_only: m === 'ssg',
+			tokens: {
+				'--a-hue-primary': String(h),
+				'--a-chroma-primary': String(c),
+				'--a-space-unit': '1rem'
+			},
+			micro_endpoints: m === 'hybrid' ? { smartlinks: true, inquire_form: { mode: 'booking' } } : undefined
+		}, null, 2);
+		treeEl.textContent = trees[m] || trees.hybrid;
+	}
+
+	hueEl.addEventListener('input', render);
+	chromaEl.addEventListener('input', render);
+	modeEl.addEventListener('change', render);
+	render();
+})();
+</script>
+<script src="../js/axiom.js"></script>
+<script src="../js/index-page-manager.js"></script>
+<script src="../js/axicons-base.js"></script>
+<script src="../js/axicons-premium.js"></script>
+<script src="../js/axicons-luxe.js"></script>
+<script src="../js/render-icons.js"></script>
+</body>
+</html>

@@ -87,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: "Multimedia Picker", cat: "components", url: "docs/components/multimedia-picker.html" },
     { title: "Media & Icons", cat: "components", url: "docs/components/media.html" },
     { title: "Navigation", cat: "components", url: "docs/components/navigation.html" },
+    { title: "News & Blog Feed", cat: "components", url: "docs/components/news-feed.html" },
     { title: "Notification", cat: "components", url: "docs/components/notification.html" },
     { title: "Page Header", cat: "components", url: "docs/components/page-header.html" },
     { title: "Pagination", cat: "components", url: "docs/components/pagination.html" },
@@ -130,6 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: "Extensions Architecture", cat: "docs", url: "docs/extensions.html" },
     { title: "Form Elements", cat: "docs", url: "docs/form-elements.html" },
     { title: "Integrations", cat: "docs", url: "docs/integrations.html" },
+    { title: "Axiom01 Publish (Static & PHP Engine)", cat: "docs", url: "docs/integration-php-ssr.html" },
+    { title: "Semantic Media & Form Feedback", cat: "components", url: "docs/components/semantic-media-forms.html" },
     { title: "Layout", cat: "docs", url: "docs/layout-advanced.html" },
     { title: "Live Performance Case Study", cat: "docs", url: "docs/case-study-live-performance.html" },
     { title: "Media", cat: "docs", url: "docs/media-advanced.html" },
@@ -354,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				dialog.setAttribute('open', 'true');
 			}
             input.value = '';
-            results.innerHTML = '';
+            results.replaceChildren();
             input.focus();
         };
 
@@ -369,7 +372,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Render results list
         const render = (items) => {
-            results.innerHTML = '';
+            results.replaceChildren();
             if (!input.value.trim()) return;
             if (!items.length) {
                 results.innerHTML = '<p>No results found.</p>';
@@ -393,8 +396,11 @@ document.addEventListener('DOMContentLoaded', () => {
         closeBtn.addEventListener('click', close);
         input.addEventListener('input', () => render(search(input.value)));
 
-        // Native dialog handles Escape and backdrop click automatically
-        dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
+        // Native dialog handles Escape and light-dismiss automatically via closedby="any"
+        dialog.setAttribute('closedby', 'any');
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
+        }
     };
 
           const initReleaseMetadata = () => {

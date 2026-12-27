@@ -40,7 +40,7 @@ export default {
         }
 
         const renderItems = () => {
-            container.innerHTML = '';
+            container.replaceChildren();
 
             items.forEach((item, index) => {
                 const itemEl = document.createElement('div');

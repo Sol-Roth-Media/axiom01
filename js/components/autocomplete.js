@@ -17,7 +17,7 @@ export default {
     }
 
     const render = () => {
-      list.innerHTML = '';
+      list.replaceChildren();
       filtered.forEach((option, index) => {
         const item = document.createElement('li');
         item.id = `autocomplete-${index}`;

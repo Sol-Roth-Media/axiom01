@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>News &amp; Blog Feed - Axiom01</title>
+	<meta name="description" content="Date-sorted, tag-filterable, searchable news and blog feed component built with semantic HTML, moveBefore() DOM reordering, and content-based card styling.">
+	<script>(function(){const t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));})();</script>
+	<link rel="stylesheet" href="../../css/axiom.css?v=3.3.2">
+	<link rel="stylesheet" href="../../css/axicons.css?v=3.3.2">
+	<link rel="stylesheet" href="../../css/site.css?v=3.3.2">
+	<!-- doc-styles.css merged into axiom.css -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;family=Lora:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+</head>
+<body class="axiom-body">
+<a class="skip" href="#main-content">Skip to main content</a>
+
+<header class="main" data-component="mobile-navbar">
+	<nav role="navigation" aria-label="Main Navigation">
+		<a href="../../index.html" class="brand" aria-label="Axiom01 Home">ax[10]m</a>
+		<ul class="links">
+			<li><a href="../overview-quickstart.html">Get Started</a></li>
+			<li><a href="../components-overview.html" class="active" aria-current="page">Docs</a></li>
+			<li><a href="../axicons.html">Axicons</a></li>
+			<li><a href="../extensions.html">Extensions</a></li>
+			<li><a href="../case-study-live-performance.html">Case Study</a></li>
+			<li><a href="../fonts.html">Fonts</a></li>
+		</ul>
+		<div class="actions">
+			<button class="search toggle" aria-label="Open Search">
+				<span class="axicon" aria-hidden="true"><svg viewBox="0 0 128 128" fill="none"><circle cx="52" cy="52" r="40" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M80 80l32 32" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+			</button>
+			<button class="theme toggle" id="theme-toggle" aria-label="Toggle dark mode">
+				<span class="axicon moon" aria-hidden="true"><svg viewBox="0 0 128 128" fill="none"><path d="M96 76a40 40 0 1 1-64-32 40 40 0 0 0 64 32z" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+				<span class="axicon sun" aria-hidden="true"><svg viewBox="0 0 128 128" fill="none"><circle cx="64" cy="64" r="32" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M64 8v16M64 104v16M24 64H8M120 64h-16M32 32l-16-16M112 112l-16-16M32 96l-16 16M112 32l-16-16" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+			</button>
+			<button class="menu toggle" aria-label="Toggle Menu">
+				<span class="axicon" aria-hidden="true"><svg viewBox="0 0 128 128" fill="none"><path d="M16 32h96M16 64h96M16 96h96" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+			</button>
+		</div>
+	</nav>
+</header>
+
+<main id="main-content">
+	<section>
+		<div class="container">
+			<header>
+				<h1>News &amp; Blog Feed</h1>
+				<p>Semantic editorial feed component for blogs, newsrooms, release notes, and podcast dispatches. Supports live date sorting, tag filtering, full-text search, optional URL sync, client pagination, copy-link share bars, and progressive view transitions with zero dependencies.</p>
+			</header>
+
+			<section>
+				<h2>Live Interactive Demo</h2>
+				<p>Sort by date, featured flag, or title; filter by generated tag pills; or search across titles, tags, and summaries. Cards without a cover image automatically adopt a left accent border via <code>:has()</code>.</p>
+				<section class="feed featured" data-component="news-feed" data-animate="true" aria-label="Demo news feed">
+					<header>
+						<input type="search" data-feed-search="" placeholder="Search posts, tags, or topics" aria-label="Search posts">
+						<select data-feed-sort="" aria-label="Sort posts">
+							<option value="newest">Newest First</option>
+							<option value="oldest">Oldest First</option>
+							<option value="featured">Featured First</option>
+							<option value="title-asc">Title (A to Z)</option>
+						</select>
+						<output role="status" data-feed-status=""></output>
+					</header>
+
+					<nav data-feed-tags="" data-auto-tags="true" aria-label="Filter by tag"></nav>
+
+					<div data-feed-items="">
+						<article class="card post" data-date="2026-12-26" data-tags="Axiom01|Release|Engineering" data-category="Release" data-featured="true">
+							<header>
+								<div>
+									<span class="badge primary">Release</span>
+									<time datetime="2026-12-26">Dec 26, 2026</time>
+									<span>4 min read</span>
+								</div>
+								<h3>Axiom01 v3.3 Adds News Feed &amp; RSS Generator</h3>
+							</header>
+							<p>Semantic editorial layouts now ship alongside RSS 2.0, Atom 1.0, and JSON Feed 1.1 builders in Axiom01 Publish.</p>
+							<ul class="tags">
+								<li><span>Axiom01</span></li>
+								<li><span>Release</span></li>
+								<li><span>Engineering</span></li>
+							</ul>
+							<footer>
+								<small>Featured Story</small>
+								<a class="button outline" href="#markup-example">View Markup</a>
+							</footer>
+						</article>
+
+						<article class="card post" data-date="2026-12-20" data-tags="Performance|CSS" data-category="Engineering" data-featured="false">
+							<header>
+								<div>
+									<span class="badge outline">Engineering</span>
+									<time datetime="2026-12-20">Dec 20, 2026</time>
+									<span>5 min read</span>
+								</div>
+								<h3>Why Class Density Matters for Maintainable CSS</h3>
+							</header>
+							<p>Keeping one root class per component removes specificity battles and cuts stylesheet payload dramatically.</p>
+							<ul class="tags">
+								<li><span>Performance</span></li>
+								<li><span>CSS</span></li>
+							</ul>
+							<footer>
+								<small>Engineering Note</small>
+								<a class="button outline" href="#attributes-ref">Inspect Attributes</a>
+							</footer>
+						</article>
+
+						<article class="card post" data-date="2026-12-14" data-tags="SEO|Axiom01" data-category="Publishing" data-featured="false">
+							<header>
+								<div>
+									<span class="badge outline">Publishing</span>
+									<time datetime="2026-12-14">Dec 14, 2026</time>
+									<span>3 min read</span>
+								</div>
+								<h3>Canonical URLs, Open Graph Tags &amp; Structured Data</h3>
+							</header>
+							<p>Every compiled post emits NewsArticle or BlogPosting JSON-LD, article tag metadata, and feed auto-discovery links.</p>
+							<ul class="tags">
+								<li><span>SEO</span></li>
+								<li><span>Axiom01</span></li>
+							</ul>
+							<footer>
+								<small>SEO Guide</small>
+								<a class="button outline" href="../integration-php-ssr.html">Open Publish Docs</a>
+							</footer>
+						</article>
+
+						<article class="card post" data-date="2026-12-08" data-tags="Accessibility|CSS" data-category="Accessibility" data-featured="false">
+							<header>
+								<div>
+									<span class="badge outline">Accessibility</span>
+									<time datetime="2026-12-08">Dec 8, 2026</time>
+									<span>4 min read</span>
+								</div>
+								<h3>Accessible Sorting With Single Status Announcements</h3>
+							</header>
+							<p>Reordering existing DOM nodes with moveBefore() preserves focus and announces updates once through role="status".</p>
+							<ul class="tags">
+								<li><span>Accessibility</span></li>
+								<li><span>CSS</span></li>
+							</ul>
+							<footer>
+								<small>A11y Pattern</small>
+								<a class="button outline" href="#attributes-ref">Read Specs</a>
+							</footer>
+						</article>
+
+						<article class="card post" data-date="2026-11-30" data-tags="Release|SEO" data-category="Release" data-featured="false">
+							<header>
+								<div>
+									<span class="badge outline">Release</span>
+									<time datetime="2026-11-30">Nov 30, 2026</time>
+									<span>2 min read</span>
+								</div>
+								<h3>Static Tag Archives Without a Database</h3>
+							</header>
+							<p>Compile browsable tag pages and pagination paths directly from Markdown frontmatter for fast CDN delivery.</p>
+							<ul class="tags">
+								<li><span>Release</span></li>
+								<li><span>SEO</span></li>
+							</ul>
+							<footer>
+								<small>Release Note</small>
+								<a class="button outline" href="../integration-php-ssr.html">Publish Guide</a>
+							</footer>
+						</article>
+					</div>
+
+					<div class="alert info" data-feed-empty="" hidden="">
+						<div>
+							<strong>No matching posts.</strong>
+							<p>Clear your search query or switch back to the All filter.</p>
+						</div>
+					</div>
+				</section>
+			</section>
+
+			<section>
+				<h2>Evergreen Guides Variation (No Dates)</h2>
+				<p>Use <code>.feed.evergreen</code> with <code>data-mode="evergreen"</code> for reference libraries, procurement guides, and documentation hubs where editorial order matters more than publication date.</p>
+				<section class="feed evergreen" data-component="news-feed" data-mode="evergreen" data-animate="true" aria-label="Demo evergreen guides feed">
+					<header>
+						<input type="search" data-feed-search="" placeholder="Search guides or topics" aria-label="Search guides">
+						<select data-feed-sort="" aria-label="Sort guides">
+							<option value="order">Recommended Order</option>
+							<option value="title-asc">Title (A to Z)</option>
+							<option value="title-desc">Title (Z to A)</option>
+						</select>
+						<output role="status" data-feed-status=""></output>
+					</header>
+
+					<nav data-feed-tags="" data-auto-tags="true" aria-label="Filter guides by topic"></nav>
+
+					<div data-feed-items="">
+						<article class="card post" data-order="1" data-tags="Licensing|Corporate Events" data-category="Compliance">
+							<header>
+								<div>
+									<span class="badge outline">Compliance</span>
+									<span>6 min read</span>
+								</div>
+								<h3>Licensing, Cue Sheets &amp; Insurance Checklist</h3>
+							</header>
+							<p>Evergreen buyer checklist updated whenever venue policy or industry rules change.</p>
+							<ul class="tags">
+								<li><span>Licensing</span></li>
+								<li><span>Corporate Events</span></li>
+							</ul>
+							<footer>
+								<a class="button outline" href="#markup-example">Read Guide</a>
+							</footer>
+						</article>
+
+						<article class="card post" data-order="2" data-tags="Pricing|Los Angeles" data-category="Budgeting">
+							<header>
+								<div>
+									<span class="badge outline">Budgeting</span>
+									<span>5 min read</span>
+								</div>
+								<h3>Production Tiers &amp; PA Sizing Guide</h3>
+							</header>
+							<p>Compare house AV tie-ins against self-contained concert PA and crew packages.</p>
+							<ul class="tags">
+								<li><span>Pricing</span></li>
+								<li><span>Los Angeles</span></li>
+							</ul>
+							<footer>
+								<a class="button outline" href="#attributes-ref">Read Guide</a>
+							</footer>
+						</article>
+
+						<article class="card post" data-order="3" data-tags="Venue Vetting|Corporate Events" data-category="Operations">
+							<header>
+								<div>
+									<span class="badge outline">Operations</span>
+									<span>4 min read</span>
+								</div>
+								<h3>AV Handoff &amp; Outdoor Power Planning</h3>
+							</header>
+							<p>Curfew mitigation, dedicated circuit planning, and 15-minute booth tie-in standards.</p>
+							<ul class="tags">
+								<li><span>Venue Vetting</span></li>
+								<li><span>Corporate Events</span></li>
+							</ul>
+							<footer>
+								<a class="button outline" href="#attributes-ref">Read Guide</a>
+							</footer>
+						</article>
+					</div>
+
+					<div class="alert info" data-feed-empty="" hidden="">
+						<div>
+							<strong>No matching guides.</strong>
+							<p>Clear your search query or select All topics.</p>
+						</div>
+					</div>
+				</section>
+			</section>
+
+			<section id="markup-example">
+				<h2>Canonical Markup</h2>
+				<article class="card">
+					<pre data-component="code-block" class="code-block"><code>&lt;section class="feed featured" data-component="news-feed" data-animate="true" data-sync-url="true"&gt;
+  &lt;header&gt;
+    &lt;input type="search" data-feed-search placeholder="Search posts"&gt;
+    &lt;select data-feed-sort aria-label="Sort posts"&gt;
+      &lt;option value="newest"&gt;Newest First&lt;/option&gt;
+      &lt;option value="oldest"&gt;Oldest First&lt;/option&gt;
+      &lt;option value="featured"&gt;Featured First&lt;/option&gt;
+      &lt;option value="title-asc"&gt;Title (A to Z)&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;output role="status" data-feed-status&gt;&lt;/output&gt;
+  &lt;/header&gt;
+
+  &lt;nav data-feed-tags data-auto-tags="true" aria-label="Filter by tag"&gt;&lt;/nav&gt;
+
+  &lt;div data-feed-items&gt;
+    &lt;article class="card post" data-date="2026-12-26" data-tags="Axiom01|Release" data-featured="true"&gt;
+      &lt;header&gt;
+        &lt;div&gt;&lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt; &lt;span&gt;3 min read&lt;/span&gt;&lt;/div&gt;
+        &lt;h3&gt;&lt;a href="/news/example-post/"&gt;Headline&lt;/a&gt;&lt;/h3&gt;
+      &lt;/header&gt;
+      &lt;p&gt;Concise summary copy.&lt;/p&gt;
+      &lt;ul class="tags"&gt;&lt;li&gt;&lt;a href="/news/tag/axiom01/"&gt;Axiom01&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+
+  &lt;div class="alert info" data-feed-empty hidden&gt;No matching posts.&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+				</article>
+			</section>
+
+			<section id="attributes-ref">
+				<h2>Attribute &amp; Modifier Reference</h2>
+				<table>
+					<thead>
+						<tr><th>Selector / Attribute</th><th>Purpose</th><th>Notes</th></tr>
+					</thead>
+					<tbody>
+						<tr><td><code>.feed</code></td><td>Root container</td><td>Add single-word modifiers <code>list</code> (1-column), <code>featured</code> (wide lead post), or <code>evergreen</code> (hides dates, defaults to <code>order</code> sort).</td></tr>
+						<tr><td><code>data-mode="evergreen"</code></td><td>Evergreen reference mode</td><td>Defaults sorting to <code>data-order</code> and omits <code>?sort=order</code> from URL query sync.</td></tr>
+						<tr><td><code>data-order</code></td><td>Manual sort rank</td><td>Integer used for curated guide ordering (e.g., <code>1, 2, 3</code>).</td></tr>
+						<tr><td><code>article.post</code></td><td>Editorial entry card</td><td>Uses <code>:has(&gt; figure)</code> for media vs. text-only accent layout.</td></tr>
+						<tr><td><code>ul.tags</code></td><td>Inline tag chip list</td><td>Targets native <code>&lt;li&gt;&lt;a&gt;</code> or <code>&lt;li&gt;&lt;span&gt;</code> chips.</td></tr>
+						<tr><td><code>nav.pager</code></td><td>Pagination &amp; prev/next nav</td><td>Highlights <code>[aria-current="page"]</code> automatically.</td></tr>
+						<tr><td><code>nav.share</code></td><td>Article share bar</td><td>Delegates clicks on <code>[data-copy-link]</code> buttons with status confirmation.</td></tr>
+						<tr><td><code>data-component="news-feed"</code></td><td>Initializes JS behavior</td><td>Handles sorting, tag filtering, search, pagination, and URL sync.</td></tr>
+						<tr><td><code>data-date</code></td><td>ISO date for sorting</td><td>Falls back to nested <code>&lt;time datetime="..."&gt;</code>.</td></tr>
+						<tr><td><code>data-tags</code></td><td>Pipe or comma tags</td><td>Powers both client tag chips and tag archive filtering.</td></tr>
+						<tr><td><code>data-featured="true"</code></td><td>Promotes entry</td><td>Used as primary sort key in <code>featured</code> mode and tie-breaker in <code>newest</code>.</td></tr>
+						<tr><td><code>data-animate="true"</code></td><td>View transitions</td><td>Wraps reorders in <code>startViewTransition</code> and honors reduced motion.</td></tr>
+						<tr><td><code>data-sync-url="true"</code></td><td>Query-string sync</td><td>Reads and updates <code>?tag=</code>, <code>?q=</code>, and <code>?sort=</code> via <code>replaceState</code>.</td></tr>
+						<tr><td><code>data-page-size="N"</code></td><td>Client pagination</td><td>Shows <code>N</code> matching items and updates <code>[data-feed-more]</code> button.</td></tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section>
+				<h2>Accessibility &amp; Performance</h2>
+				<article class="card">
+					<ul>
+						<li><strong>Identity-preserving reorder:</strong> Uses <code>moveBefore()</code> (with <code>append()</code> fallback) instead of rebuilding DOM nodes.</li>
+						<li><strong>Single live announcement:</strong> Updates one <code>&lt;output role="status"&gt;</code> node per filter or sort action instead of marking the grid as <code>aria-live</code>.</li>
+						<li><strong>Below-the-fold deferral:</strong> Cards from index 7 onward use <code>content-visibility: auto</code> paired with <code>contain-intrinsic-size</code>.</li>
+						<li><strong>Progressive enhancement:</strong> Server-rendered tag links and pagination routes remain fully crawlable and functional with JavaScript disabled.</li>
+					</ul>
+				</article>
+			</section>
+		</div>
+	</section>
+</main>
+
+<footer class="main">
+	<div class="content">
+		<div class="brand">
+			<a href="../../index.html" class="logo">ax[10]m</a>
+			<p class="tagline">The Semantic Web, Reimagined.</p>
+			<p class="muted tagline-meta">v<span data-release-version>3.3.0</span> &middot; <span data-release-components>85</span> Components &middot; <span data-release-tokens>149</span> Tokens</p>
+		</div>
+
+		<div class="column">
+			<h4>Product</h4>
+			<ul>
+				<li><a href="../../docs/components-overview.html">All Components</a></li>
+				<li><a href="../../docs/axicons.html">Icon Library</a></li>
+				<li><a href="../../docs/colors-advanced.html">Colors &amp; Tokens</a></li>
+				<li><a href="../../docs/overview-quickstart.html">Get Started</a></li>
+			</ul>
+		</div>
+
+		<div class="column">
+			<h4>Resources</h4>
+			<ul>
+				<li><a href="../../docs/styling-guide.html">Styling Guide</a></li>
+				<li><a href="../../docs/developer-guide.html">Developer Guide</a></li>
+				<li><a href="../../README.md" target="_blank" rel="noopener">README</a></li>
+				<li><a href="../../LICENSE" target="_blank" rel="noopener">MIT License</a></li>
+			</ul>
+		</div>
+
+		<div class="column">
+			<h4>Community</h4>
+			<ul>
+				<li><a href="https://github.com/Sol-Roth-Media/axiom01" target="_blank" rel="noopener">GitHub Repository</a></li>
+				<li><a href="https://github.com/Sol-Roth-Media/axiom01/issues" target="_blank" rel="noopener">Report Issues</a></li>
+				<li><a href="https://www.solroth.com" target="_blank" rel="noopener">Creator: Sol Roth</a></li>
+				<li><a href="https://www.npmjs.com/package/axiom01" target="_blank" rel="noopener">NPM Package</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="content">
+		<div class="bottom">
+			<p class="copyright">&copy; <span data-current-year></span> <strong>Sol Roth Media</strong>. Released under <strong>MIT License</strong>.</p>
+			<ul class="legal">
+				<li><a href="https://github.com/Sol-Roth-Media/axiom01" target="_blank" rel="noopener" aria-label="GitHub Repository"><span class="axicon render" data-name="GitHub"></span></a></li>
+				<li><a href="https://www.npmjs.com/package/axiom01" target="_blank" rel="noopener" aria-label="NPM Package"><span class="axicon render" data-name="NPM"></span></a></li>
+				<li><button id="scroll-to-top" class="scroll-top" data-scroll-top aria-label="Scroll to top"><span class="axicon render" data-name="Arrow-Up"></span></button></li>
+			</ul>
+		</div>
+	</div>
+</footer>
+
+<script src="../../js/axiom.js"></script>
+<script src="../../js/index-page-manager.js"></script>
+<script src="../../js/axicons-base.js"></script>
+<script src="../../js/axicons-premium.js"></script>
+<script src="../../js/render-icons.js"></script>
+</body>
+</html>

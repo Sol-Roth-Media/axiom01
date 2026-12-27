@@ -44,6 +44,7 @@
     masonry: 'masonry',
     'mobile-navbar': 'mobile-navbar',
     'multimedia-picker': 'multimediapicker',
+    'news-feed': 'news-feed',
     playlist: 'playlist',
     'pull-to-refresh': 'pullrefresh',
     rating: 'rating',
@@ -343,13 +344,27 @@
   // ==========================================
   // THEME INITIALIZATION (Light/Dark Mode)
   // ==========================================
+  function syncColorSchemeMeta(mode) {
+    let meta = document.querySelector('meta[name="color-scheme"]');
+    if (!meta && document.head) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'color-scheme');
+      document.head.appendChild(meta);
+    }
+    if (meta) {
+      meta.setAttribute('content', mode);
+    }
+  }
+
   function initTheme() {
     const theme = localStorage.getItem('theme');
-    if (theme) {
+    if (theme === 'dark' || theme === 'light') {
       document.documentElement.setAttribute('data-theme', theme);
+      syncColorSchemeMeta(theme);
     } else {
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      syncColorSchemeMeta('light dark');
     }
   }
 
